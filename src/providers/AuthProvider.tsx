@@ -16,6 +16,7 @@ import {
   setStoredToken,
   setStoredUser,
 } from '@/lib/api';
+import { authClient } from '@/lib/auth-client';
 import type { AuthSession, AuthUser, RegisterPayload } from '@/types/auth';
 
 interface AuthContextValue {
@@ -43,6 +44,25 @@ function isUnauthorizedError(error: unknown): boolean {
   return error instanceof ApiError && error.status === 401;
 }
 
+function getErrorMessage(error: unknown, fallback: string): string {
+  if (error && typeof error === 'object') {
+    const record = error as { message?: unknown; error?: { message?: unknown } };
+    if (typeof record.message === 'string' && record.message) return record.message;
+    if (typeof record.error?.message === 'string' && record.error.message) {
+      return record.error.message;
+    }
+  }
+  if (error instanceof Error && error.message) return error.message;
+  return fallback;
+}
+
+async function exchangeSessionForAppJwt(): Promise<AuthSession> {
+  return apiRequest<AuthSession>('/auth/jwt', {
+    method: 'POST',
+    skipAuth: true,
+  });
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -66,6 +86,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setIsBlocked(true);
     setHasStoredToken(false);
     setAuthError(message);
+  }, []);
+
+  const applySession = useCallback((session: AuthSession) => {
+    setStoredToken(session.accessToken);
+    setStoredUser(session.user);
+    setUser(session.user);
+    setIsBlocked(false);
+    setHasStoredToken(true);
+    setAuthError('');
   }, []);
 
   useEffect(() => {
@@ -127,46 +156,54 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const login = useCallback(
     async (email: string, password: string) => {
       try {
-        const session = await apiRequest<AuthSession>('/auth/login', {
+        const result = await authClient.signIn.email({ email, password });
+        if (!result.error) {
+          const session = await exchangeSessionForAppJwt();
+          applySession(session);
+          return session.user;
+        }
+
+        // Fallback for legacy users created before Better Auth client login.
+        const legacySession = await apiRequest<AuthSession>('/auth/login', {
           method: 'POST',
           skipAuth: true,
           body: JSON.stringify({ email, password }),
         });
-        setStoredToken(session.accessToken);
-        setStoredUser(session.user);
-        setUser(session.user);
-        setIsBlocked(false);
-        setHasStoredToken(true);
-        setAuthError('');
-        return session.user;
+        applySession(legacySession);
+        return legacySession.user;
       } catch (error) {
         if (isBlockedError(error)) {
-          markBlocked(
-            error instanceof Error
-              ? error.message
-              : 'Your account is blocked. Please contact an administrator.'
-          );
+          markBlocked(getErrorMessage(error, 'Your account is blocked. Please contact an administrator.'));
         }
-        throw error;
+        throw error instanceof Error
+          ? error
+          : new Error(getErrorMessage(error, 'Unable to log in'));
       }
     },
-    [markBlocked]
+    [applySession, markBlocked]
   );
 
   const register = useCallback(async (payload: RegisterPayload) => {
-    const session = await apiRequest<AuthSession>('/auth/register', {
-      method: 'POST',
-      skipAuth: true,
-      body: JSON.stringify(payload),
-    });
-    setStoredToken(session.accessToken);
-    setStoredUser(session.user);
-    setUser(session.user);
-    setIsBlocked(false);
-    setHasStoredToken(true);
-    setAuthError('');
+    const avatar = payload.avatar || payload.image;
+    const result = await authClient.signUp.email({
+      name: payload.name,
+      email: payload.email,
+      password: payload.password,
+      image: avatar,
+      // Better Auth additional fields configured on the server.
+      bloodGroup: payload.bloodGroup,
+      district: payload.district,
+      upazila: payload.upazila,
+    } as Parameters<typeof authClient.signUp.email>[0]);
+
+    if (result.error) {
+      throw new Error(result.error.message || 'Unable to create account');
+    }
+
+    const session = await exchangeSessionForAppJwt();
+    applySession(session);
     return session.user;
-  }, []);
+  }, [applySession]);
 
   const updateUser = useCallback((updatedUser: AuthUser) => {
     setStoredUser(updatedUser);
@@ -176,6 +213,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const logout = useCallback(async () => {
+    try {
+      await authClient.signOut();
+    } catch {
+      // Fall back to local session clear even if Better Auth sign-out fails.
+    }
     try {
       await apiRequest('/auth/logout', { method: 'POST' });
     } catch {

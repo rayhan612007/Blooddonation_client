@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="900" y2="1400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7F1D1D"/>
+      <stop offset="0.5" stop-color="#BE123C"/>
+      <stop offset="1" stop-color="#E11D48"/>
+    </linearGradient>
+    <linearGradient id="drop" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#FECDD3"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(450 520) rotate(90) scale(520)">
+      <stop stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="48" height="48" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="2" fill="#FFFFFF" fill-opacity="0.14"/>
+    </pattern>
+  </defs>
+
+  <rect width="900" height="1400" fill="url(#bg)"/>
+  <rect width="900" height="1400" fill="url(#dots)"/>
+  <circle cx="450" cy="520" r="520" fill="url(#glow)"/>
+  <circle cx="90" cy="120" r="180" fill="#FFFFFF" fill-opacity="0.05"/>
+  <circle cx="830" cy="1240" r="260" fill="#FFFFFF" fill-opacity="0.05"/>
+
+  <g opacity="0.95">
+    <path d="M450 250C450 250 205 505 205 720C205 918 315 1060 450 1060C585 1060 695 918 695 720C695 505 450 250 450 250Z" fill="url(#drop)"/>
+    <path d="M450 330C450 330 274 540 274 714C274 860 351 960 450 960C549 960 626 860 626 714C626 540 450 330 450 330Z" fill="#BE123C" fill-opacity="0.18"/>
+  </g>
+
+  <path d="M450 790C450 790 270 690 270 560C270 480 330 425 395 425C430 425 455 443 450 475C460 443 485 425 520 425C585 425 645 480 645 560C645 690 450 790 450 790Z" fill="#FFFFFF" fill-opacity="0.92"/>
+
+  <path d="M235 640H335L365 575L415 720L465 610L505 660H665" stroke="#BE123C" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <g fill="#FFFFFF" fill-opacity="0.75">
+    <circle cx="140" cy="360" r="12"/>
+    <circle cx="760" cy="300" r="8"/>
+    <circle cx="790" cy="880" r="14"/>
+    <circle cx="120" cy="1040" r="9"/>
+    <circle cx="700" cy="1160" r="11"/>
+    <circle cx="330" cy="1180" r="7"/>
+  </g>
+
+  <g opacity="0.35" fill="#FFFFFF">
+    <path d="M120 860C120 860 55 945 55 1005C55 1060 84 1095 120 1095C156 1095 185 1060 185 1005C185 945 120 860 120 860Z"/>
+    <path d="M780 460C780 460 735 520 735 562C735 600 755 625 780 625C805 625 825 600 825 562C825 520 780 460 780 460Z"/>
+  </g>
+</svg>
