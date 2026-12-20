@@ -190,19 +190,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       email: payload.email,
       password: payload.password,
       image: avatar,
-      // Better Auth additional fields configured on the server.
       bloodGroup: payload.bloodGroup,
       district: payload.district,
       upazila: payload.upazila,
     } as Parameters<typeof authClient.signUp.email>[0]);
 
-    if (result.error) {
-      throw new Error(result.error.message || 'Unable to create account');
+    if (!result.error) {
+      const session = await exchangeSessionForAppJwt();
+      applySession(session);
+      return session.user;
     }
 
-    const session = await exchangeSessionForAppJwt();
-    applySession(session);
-    return session.user;
+    // Fallback to app API when Better Auth server endpoints are not configured.
+    const legacySession = await apiRequest<AuthSession>('/auth/register', {
+      method: 'POST',
+      skipAuth: true,
+      body: JSON.stringify(payload),
+    });
+    applySession(legacySession);
+    return legacySession.user;
   }, [applySession]);
 
   const updateUser = useCallback((updatedUser: AuthUser) => {
