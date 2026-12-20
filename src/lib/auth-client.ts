@@ -1,14 +1,5 @@
-import { createAuthClient } from 'better-auth/react';
-
-const betterAuthBaseURL = (
-  process.env.NEXT_PUBLIC_BETTER_AUTH_URL ||
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/api\/?$/, '') ||
-  'http://localhost:5000'
-).replace(/\/+$/, '');
+﻿import { createAuthClient } from 'better-auth/react';
 
 export const authClient = createAuthClient({
-  baseURL: betterAuthBaseURL,
-  fetchOptions: {
-    credentials: 'include',
-  },
+  baseURL: typeof window !== 'undefined' ? window.location.origin : 'http://localhost:3000',
 });

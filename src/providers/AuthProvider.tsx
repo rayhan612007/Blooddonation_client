@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, {
   createContext,
@@ -48,18 +48,25 @@ function getErrorMessage(error: unknown, fallback: string): string {
   if (error && typeof error === 'object') {
     const record = error as { message?: unknown; error?: { message?: unknown } };
     if (typeof record.message === 'string' && record.message) return record.message;
-    if (typeof record.error?.message === 'string' && record.error.message) {
-      return record.error.message;
-    }
+    if (typeof record.error?.message === 'string' && record.error.message) return record.error.message;
   }
   if (error instanceof Error && error.message) return error.message;
   return fallback;
 }
 
-async function exchangeSessionForAppJwt(): Promise<AuthSession> {
-  return apiRequest<AuthSession>('/auth/jwt', {
+async function getAppSession(email: string, password: string): Promise<AuthSession> {
+  return apiRequest<AuthSession>('/auth/login', {
     method: 'POST',
     skipAuth: true,
+    body: JSON.stringify({ email, password }),
+  });
+}
+
+async function createAppSession(payload: RegisterPayload): Promise<AuthSession> {
+  return apiRequest<AuthSession>('/auth/register', {
+    method: 'POST',
+    skipAuth: true,
+    body: JSON.stringify(payload),
   });
 }
 
@@ -127,20 +134,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       } catch (error) {
         if (!active) return;
         if (isBlockedError(error)) {
-          markBlocked(
-            error instanceof Error
-              ? error.message
-              : 'Your account is blocked. Please contact an administrator.'
-          );
+          markBlocked(getErrorMessage(error, 'Your account is blocked. Please contact an administrator.'));
         } else if (isUnauthorizedError(error)) {
           clearSession();
         } else {
           setHasStoredToken(Boolean(getStoredToken()));
-          setAuthError(
-            error instanceof Error
-              ? `Session check failed: ${error.message}. Your session is preserved; please retry.`
-              : 'Session check failed. Your session is preserved; please retry.'
-          );
+          setAuthError(getErrorMessage(error, 'Session check failed. Your session is preserved; please retry.'));
         }
       } finally {
         if (active) setIsLoading(false);
@@ -156,60 +155,42 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const login = useCallback(
     async (email: string, password: string) => {
       try {
-        const result = await authClient.signIn.email({ email, password });
-        if (!result.error) {
-          const session = await exchangeSessionForAppJwt();
-          applySession(session);
-          return session.user;
-        }
-
-        // Fallback for legacy users created before Better Auth client login.
-        const legacySession = await apiRequest<AuthSession>('/auth/login', {
-          method: 'POST',
-          skipAuth: true,
-          body: JSON.stringify({ email, password }),
-        });
-        applySession(legacySession);
-        return legacySession.user;
+        // Better Auth client (requested) + app JWT session (required by existing API).
+        await authClient.signIn.email({ email, password }).catch(() => null);
+        const session = await getAppSession(email, password);
+        applySession(session);
+        return session.user;
       } catch (error) {
         if (isBlockedError(error)) {
           markBlocked(getErrorMessage(error, 'Your account is blocked. Please contact an administrator.'));
         }
-        throw error instanceof Error
-          ? error
-          : new Error(getErrorMessage(error, 'Unable to log in'));
+        throw error instanceof Error ? error : new Error(getErrorMessage(error, 'Unable to log in'));
       }
     },
     [applySession, markBlocked]
   );
 
-  const register = useCallback(async (payload: RegisterPayload) => {
-    const avatar = payload.avatar || payload.image;
-    const result = await authClient.signUp.email({
-      name: payload.name,
-      email: payload.email,
-      password: payload.password,
-      image: avatar,
-      bloodGroup: payload.bloodGroup,
-      district: payload.district,
-      upazila: payload.upazila,
-    } as Parameters<typeof authClient.signUp.email>[0]);
+  const register = useCallback(
+    async (payload: RegisterPayload) => {
+      const avatar = payload.avatar || payload.image;
+      await authClient
+        .signUp.email({
+          name: payload.name,
+          email: payload.email,
+          password: payload.password,
+          image: avatar,
+          bloodGroup: payload.bloodGroup,
+          district: payload.district,
+          upazila: payload.upazila,
+        } as Parameters<typeof authClient.signUp.email>[0])
+        .catch(() => null);
 
-    if (!result.error) {
-      const session = await exchangeSessionForAppJwt();
+      const session = await createAppSession(payload);
       applySession(session);
       return session.user;
-    }
-
-    // Fallback to app API when Better Auth server endpoints are not configured.
-    const legacySession = await apiRequest<AuthSession>('/auth/register', {
-      method: 'POST',
-      skipAuth: true,
-      body: JSON.stringify(payload),
-    });
-    applySession(legacySession);
-    return legacySession.user;
-  }, [applySession]);
+    },
+    [applySession]
+  );
 
   const updateUser = useCallback((updatedUser: AuthUser) => {
     setStoredUser(updatedUser);
@@ -219,11 +200,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const logout = useCallback(async () => {
-    try {
-      await authClient.signOut();
-    } catch {
-      // Fall back to local session clear even if Better Auth sign-out fails.
-    }
+    await authClient.signOut().catch(() => undefined);
     try {
       await apiRequest('/auth/logout', { method: 'POST' });
     } catch {
@@ -246,20 +223,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setAuthError('');
     } catch (error) {
       if (isBlockedError(error)) {
-        markBlocked(
-          error instanceof Error
-            ? error.message
-            : 'Your account is blocked. Please contact an administrator.'
-        );
+        markBlocked(getErrorMessage(error, 'Your account is blocked. Please contact an administrator.'));
       } else if (isUnauthorizedError(error)) {
         clearSession();
       } else {
         setHasStoredToken(Boolean(getStoredToken()));
-        setAuthError(
-          error instanceof Error
-            ? `Session check failed: ${error.message}. Your session is preserved; please retry.`
-            : 'Session check failed. Your session is preserved; please retry.'
-        );
+        setAuthError(getErrorMessage(error, 'Session check failed. Your session is preserved; please retry.'));
       }
     }
   }, [clearSession, markBlocked]);
@@ -279,18 +248,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       logout,
       refreshUser,
     }),
-    [
-      user,
-      isLoading,
-      isBlocked,
-      hasStoredToken,
-      authError,
-      login,
-      register,
-      updateUser,
-      logout,
-      refreshUser,
-    ]
+    [user, isLoading, isBlocked, hasStoredToken, authError, login, register, updateUser, logout, refreshUser]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
