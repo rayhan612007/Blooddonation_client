@@ -32,11 +32,8 @@ export function getStoredToken(): string | null {
 
 export function setStoredToken(token: string | null) {
   if (typeof window === 'undefined') return;
-  if (token) {
-    localStorage.setItem(JWT_STORAGE_KEY, token);
-  } else {
-    localStorage.removeItem(JWT_STORAGE_KEY);
-  }
+  if (token) localStorage.setItem(JWT_STORAGE_KEY, token);
+  else localStorage.removeItem(JWT_STORAGE_KEY);
 }
 
 export function getStoredUser(): AuthUser | null {
@@ -87,7 +84,7 @@ export async function apiRequest<T>(
   };
 
   if (resolvedToken) {
-    requestHeaders.Authorization = `Bearer ${resolvedToken}`;
+    requestHeaders.Authorization = `Bearer ${resolvedToken.replace(/^Bearer\s+/i, '')}`;
   }
 
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {

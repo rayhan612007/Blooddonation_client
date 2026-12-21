@@ -18,6 +18,7 @@ export interface AuthUser {
 export interface AuthSession {
   user: AuthUser;
   accessToken: string;
+  tokenType?: 'Bearer';
 }
 
 export interface RegisterPayload {

@@ -4,8 +4,8 @@
 RoktoSetu is a full-stack blood donation platform built for Bangladesh to connect voluntary blood donors, volunteers, and patients in urgent need across all 64 districts and upazilas.
 
 ## Live URL
-- Client Live URL: *(Add deployed Vercel/production URL here)*
-- Server API URL: *(Add deployed backend URL here)*
+- Client Live URL: https://blooddonationclient-phi.vercel.app/
+- Server API URL: https://blooddonation-server-three.vercel.app/
 
 ## Key Features
 - **Public Landing Page:** Hero banner, featured capabilities, 24/7 emergency helpline & contact form, and responsive navigation.
@@ -40,5 +40,6 @@ The client origin must also be included in the backend `CLIENT_URLS` allowlist s
 - Dashboard routes are protected by the sidebar-only dashboard layout (`src/app/dashboard/layout.tsx`) and `PrivateRoute` (`src/components/auth/PrivateRoute.tsx`). Unauthenticated users go to `/login?next=<path>` only after hydration.
 - Blocked users see a clear notice and cannot access protected dashboard content or edit profiles.
 - Email verification, password reset, and social login are intentionally out of scope.
+
 
 
