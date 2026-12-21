@@ -10,6 +10,7 @@ export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL || "http://localhost:3000",
   emailAndPassword: { enabled: true },
   user: {
+    modelName: "users",
     additionalFields: {
       role: { type: "string", defaultValue: "donor", input: false },
       status: { type: "string", defaultValue: "active", input: false },

@@ -347,20 +347,36 @@ export default function DashboardHomePage() {
                   </TabsList>
 
                   {(['daily', 'weekly', 'monthly'] as const).map((period) => (
-                    <TabsContent key={period} value={period} className="h-[280px]">
-                      <ResponsiveContainer width="100%" height="100%" minWidth={0}>
-                        <BarChart data={adminStats.charts[period]}>
-                          <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-                          <XAxis dataKey="label" fontSize={12} tickLine={false} axisLine={false} />
-                          <YAxis allowDecimals={false} fontSize={12} tickLine={false} axisLine={false} />
-                          <Tooltip cursor={{ fill: 'rgba(244,63,94,0.06)' }} />
-                          <Bar
-                            dataKey="requests"
-                            fill="#e11d48"
-                            radius={[8, 8, 0, 0]}
-                          />
-                        </BarChart>
-                      </ResponsiveContainer>
+                    <TabsContent
+                      key={period}
+                      value={period}
+                      className="h-[280px] w-full min-w-0 flex-none"
+                    >
+                      <div className="h-full w-full min-w-0">
+                        <ResponsiveContainer width="100%" height="100%">
+                          <BarChart data={adminStats.charts[period]}>
+                            <CartesianGrid
+                              strokeDasharray="3 3"
+                              stroke="#e2e8f0"
+                              vertical={false}
+                            />
+                            <XAxis
+                              dataKey="label"
+                              fontSize={12}
+                              tickLine={false}
+                              axisLine={false}
+                            />
+                            <YAxis
+                              allowDecimals={false}
+                              fontSize={12}
+                              tickLine={false}
+                              axisLine={false}
+                            />
+                            <Tooltip cursor={{ fill: 'rgba(244,63,94,0.06)' }} />
+                            <Bar dataKey="requests" fill="#e11d48" radius={[8, 8, 0, 0]} />
+                          </BarChart>
+                        </ResponsiveContainer>
+                      </div>
                     </TabsContent>
                   ))}
                 </Tabs>
