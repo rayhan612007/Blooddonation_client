@@ -1,8 +1,8 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+
 import {
   Activity,
   ArrowRight,
@@ -87,12 +87,7 @@ export default function HomePage() {
           <div className="absolute right-0 top-0 h-80 w-80 rounded-full bg-sky-200/30 blur-3xl" />
           <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
             <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="space-y-7"
-              >
+              <div data-aos="fade-up" className="space-y-7">
                 <span className="section-kicker w-fit">
                   <Activity className="h-3.5 w-3.5" />
                   Bangladesh Blood Donation Platform
@@ -132,21 +127,16 @@ export default function HomePage() {
                 </div>
                 <div className="grid gap-4 pt-4 sm:grid-cols-3">
                   {STATS.map((stat) => (
-                    <div key={stat.label} className="rounded-2xl border bg-white/70 p-4 shadow-sm backdrop-blur">
+                    <div key={stat.label} data-aos="fade-up" data-aos-delay="150" className="rounded-2xl border bg-white/70 p-4 shadow-sm backdrop-blur">
                       <p className="text-2xl font-extrabold tracking-tight text-foreground">{stat.value}</p>
                       <p className="mt-1 text-sm font-semibold text-foreground">{stat.label}</p>
                       <p className="mt-1 text-xs text-muted-foreground">{stat.note}</p>
                     </div>
                   ))}
                 </div>
-              </motion.div>
+              </div>
 
-              <motion.div
-                initial={{ opacity: 0, scale: 0.97, y: 10 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.1 }}
-                className="relative"
-              >
+              <div data-aos="zoom-in" data-aos-delay="100" className="relative">
                 <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-primary/15 via-transparent to-sky-200/30 blur-2xl" />
                 <Card className="relative overflow-hidden rounded-[2rem] border-white/70 bg-white/80 shadow-[0_20px_60px_rgba(15,23,42,0.10)] backdrop-blur-xl">
                   <CardHeader className="space-y-4 border-b bg-gradient-to-r from-rose-50/80 to-white p-6 sm:p-7">
@@ -201,7 +191,7 @@ export default function HomePage() {
                     </div>
                   </CardContent>
                 </Card>
-              </motion.div>
+              </div>
             </div>
           </div>
         </section>
@@ -209,7 +199,7 @@ export default function HomePage() {
         <section className="relative py-18 sm:py-24">
           <div className="absolute inset-x-0 top-0 -z-10 h-full bg-[linear-gradient(180deg,rgba(255,255,255,0),rgba(255,241,242,0.55),rgba(255,255,255,0))]" />
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mx-auto mb-14 max-w-2xl text-center">
+            <div data-aos="fade-up" className="mx-auto mb-14 max-w-2xl text-center">
               <span className="section-kicker mb-4">
                 <Sparkles className="h-3.5 w-3.5" />
                 Why RoktoSetu
@@ -226,14 +216,7 @@ export default function HomePage() {
               {FEATURE_CARDS.map((feature, index) => {
                 const Icon = feature.icon;
                 return (
-                  <motion.div
-                    key={feature.title}
-                    initial={{ opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.35, delay: index * 0.08 }}
-                    className="flex"
-                  >
+                  <div key={feature.title} data-aos="fade-up" data-aos-delay={String(index * 80)} className="flex">
                     <Card className="group relative flex w-full flex-col overflow-hidden rounded-3xl border-border/70 bg-white/80 shadow-[0_8px_30px_rgba(15,23,42,0.05)] backdrop-blur transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(15,23,42,0.10)]">
                       <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary/70 via-rose-300 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                       <CardHeader className="space-y-4 p-6">
@@ -250,7 +233,7 @@ export default function HomePage() {
                         </p>
                       </CardContent>
                     </Card>
-                  </motion.div>
+                  </div>
                 );
               })}
             </div>
@@ -261,7 +244,7 @@ export default function HomePage() {
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(500px_260px_at_0%_20%,rgba(244,63,94,0.10),transparent_65%),radial-gradient(500px_260px_at_100%_80%,rgba(14,165,233,0.08),transparent_65%)]" />
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid items-start gap-10 lg:grid-cols-5">
-              <div className="space-y-6 lg:col-span-2">
+              <div data-aos="fade-right" className="space-y-6 lg:col-span-2">
                 <div>
                   <span className="section-kicker mb-4">
                     <HeartHandshake className="h-3.5 w-3.5" />
@@ -292,7 +275,7 @@ export default function HomePage() {
                 </Card>
               </div>
 
-              <Card className="rounded-3xl border-border/70 bg-white/85 shadow-[0_16px_45px_rgba(15,23,42,0.08)] backdrop-blur lg:col-span-3">
+              <Card data-aos="fade-left" className="rounded-3xl border-border/70 bg-white/85 shadow-[0_16px_45px_rgba(15,23,42,0.08)] backdrop-blur lg:col-span-3">
                 <CardHeader className="space-y-2 p-6 sm:p-7">
                   <CardTitle className="text-2xl font-bold tracking-tight">Send us a message</CardTitle>
                   <CardDescription className="text-sm leading-relaxed">
@@ -354,3 +337,5 @@ export default function HomePage() {
     </div>
   );
 }
+
+

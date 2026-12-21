@@ -1,9 +1,11 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import 'aos/dist/aos.css';
 import './globals.css';
 import { AuthProvider } from '@/providers/AuthProvider';
 import { Toaster } from '@/components/ui/sonner';
 import { BloodChatbot } from '@/components/chatbot/BloodChatbot';
+import { AOSInit } from '@/components/AOSInit';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -33,6 +35,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <AuthProvider>
+          <AOSInit />
           {children}
           <BloodChatbot />
           <Toaster richColors position="top-right" />
@@ -41,3 +44,4 @@ export default function RootLayout({
     </html>
   );
 }
+
