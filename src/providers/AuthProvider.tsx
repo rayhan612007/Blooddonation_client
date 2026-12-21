@@ -1,23 +1,8 @@
-﻿'use client';
+"use client";
 
-import React, {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-} from 'react';
-import {
-  ApiError,
-  apiRequest,
-  getStoredToken,
-  getStoredUser,
-  setStoredToken,
-  setStoredUser,
-} from '@/lib/api';
-import { authClient } from '@/lib/auth-client';
-import type { AuthSession, AuthUser, RegisterPayload } from '@/types/auth';
+import React, { createContext, useCallback, useContext, useMemo } from "react";
+import { authClient, signIn, signUp, useSession } from "@/app/lib/auth-client";
+import type { AuthUser, RegisterPayload } from "@/types/auth";
 
 interface AuthContextValue {
   user: AuthUser | null;
@@ -36,211 +21,89 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
-function isBlockedError(error: unknown): boolean {
-  return error instanceof ApiError && error.status === 403;
-}
-
-function isUnauthorizedError(error: unknown): boolean {
-  return error instanceof ApiError && error.status === 401;
+function toAuthUser(data: unknown): AuthUser | null {
+  if (!data || typeof data !== "object") return null;
+  const u = data as Record<string, unknown>;
+  const id = typeof u.id === "string" ? u.id : "";
+  const email = typeof u.email === "string" ? u.email : "";
+  const name = typeof u.name === "string" ? u.name : "";
+  if (!id || !email) return null;
+  const role = u.role === "admin" || u.role === "volunteer" || u.role === "donor" ? u.role : "donor";
+  const status = u.status === "blocked" ? "blocked" : "active";
+  return {
+    id,
+    email,
+    name,
+    avatar: typeof u.image === "string" ? u.image : typeof u.avatar === "string" ? u.avatar : undefined,
+    image: typeof u.image === "string" ? u.image : undefined,
+    role,
+    status,
+    bloodGroup: typeof u.bloodGroup === "string" ? u.bloodGroup : undefined,
+    district: typeof u.district === "string" ? u.district : undefined,
+    upazila: typeof u.upazila === "string" ? u.upazila : undefined,
+  };
 }
 
 function getErrorMessage(error: unknown, fallback: string): string {
-  if (error && typeof error === 'object') {
-    const record = error as { message?: unknown; error?: { message?: unknown } };
-    if (typeof record.message === 'string' && record.message) return record.message;
-    if (typeof record.error?.message === 'string' && record.error.message) return record.error.message;
+  if (error && typeof error === "object") {
+    const r = error as { message?: unknown; error?: { message?: unknown } };
+    if (typeof r.message === "string" && r.message) return r.message;
+    if (typeof r.error?.message === "string" && r.error.message) return r.error.message;
   }
   if (error instanceof Error && error.message) return error.message;
   return fallback;
 }
 
-async function getAppSession(email: string, password: string): Promise<AuthSession> {
-  return apiRequest<AuthSession>('/auth/login', {
-    method: 'POST',
-    skipAuth: true,
-    body: JSON.stringify({ email, password }),
-  });
-}
-
-async function createAppSession(payload: RegisterPayload): Promise<AuthSession> {
-  return apiRequest<AuthSession>('/auth/register', {
-    method: 'POST',
-    skipAuth: true,
-    body: JSON.stringify(payload),
-  });
-}
-
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<AuthUser | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [isBlocked, setIsBlocked] = useState(false);
-  const [hasStoredToken, setHasStoredToken] = useState(false);
-  const [authError, setAuthError] = useState('');
+  const { data: session, isPending, error, refetch } = useSession();
 
-  const clearSession = useCallback(() => {
-    setStoredToken(null);
-    setStoredUser(null);
-    setUser(null);
-    setIsBlocked(false);
-    setHasStoredToken(false);
-    setAuthError('');
+  const user = useMemo(() => toAuthUser(session?.user), [session]);
+  const authError = error ? getErrorMessage(error, "Authentication error") : "";
+
+  const login = useCallback(async (email: string, password: string) => {
+    const res = await signIn.email({ email, password });
+    if (res.error) throw new Error(res.error.message || "Unable to log in");
+    const u = toAuthUser(res.data?.user);
+    if (!u) throw new Error("Unable to load user session");
+    return u;
   }, []);
 
-  const markBlocked = useCallback((message: string) => {
-    setStoredToken(null);
-    setStoredUser(null);
-    setUser(null);
-    setIsBlocked(true);
-    setHasStoredToken(false);
-    setAuthError(message);
-  }, []);
-
-  const applySession = useCallback((session: AuthSession) => {
-    setStoredToken(session.accessToken);
-    setStoredUser(session.user);
-    setUser(session.user);
-    setIsBlocked(false);
-    setHasStoredToken(true);
-    setAuthError('');
-  }, []);
-
-  useEffect(() => {
-    let active = true;
-
-    async function hydrate() {
-      const token = getStoredToken();
-      if (!token) {
-        if (active) {
-          setHasStoredToken(false);
-          setIsLoading(false);
-        }
-        return;
-      }
-
-      if (active) {
-        setHasStoredToken(true);
-        setUser(getStoredUser());
-      }
-
-      try {
-        const profile = await apiRequest<AuthUser>('/auth/me', { token });
-        if (active) {
-          setStoredUser(profile);
-          setUser(profile);
-          setIsBlocked(false);
-          setHasStoredToken(true);
-          setAuthError('');
-        }
-      } catch (error) {
-        if (!active) return;
-        if (isBlockedError(error)) {
-          markBlocked(getErrorMessage(error, 'Your account is blocked. Please contact an administrator.'));
-        } else if (isUnauthorizedError(error)) {
-          clearSession();
-        } else {
-          setHasStoredToken(Boolean(getStoredToken()));
-          setAuthError(getErrorMessage(error, 'Session check failed. Your session is preserved; please retry.'));
-        }
-      } finally {
-        if (active) setIsLoading(false);
-      }
-    }
-
-    hydrate();
-    return () => {
-      active = false;
-    };
-  }, [clearSession, markBlocked]);
-
-  const login = useCallback(
-    async (email: string, password: string) => {
-      try {
-        // Better Auth client (requested) + app JWT session (required by existing API).
-        await authClient.signIn.email({ email, password }).catch(() => null);
-        const session = await getAppSession(email, password);
-        applySession(session);
-        return session.user;
-      } catch (error) {
-        if (isBlockedError(error)) {
-          markBlocked(getErrorMessage(error, 'Your account is blocked. Please contact an administrator.'));
-        }
-        throw error instanceof Error ? error : new Error(getErrorMessage(error, 'Unable to log in'));
-      }
-    },
-    [applySession, markBlocked]
-  );
-
-  const register = useCallback(
-    async (payload: RegisterPayload) => {
-      const avatar = payload.avatar || payload.image;
-      await authClient
-        .signUp.email({
-          name: payload.name,
-          email: payload.email,
-          password: payload.password,
-          image: avatar,
-          bloodGroup: payload.bloodGroup,
-          district: payload.district,
-          upazila: payload.upazila,
-        } as Parameters<typeof authClient.signUp.email>[0])
-        .catch(() => null);
-
-      const session = await createAppSession(payload);
-      applySession(session);
-      return session.user;
-    },
-    [applySession]
-  );
-
-  const updateUser = useCallback((updatedUser: AuthUser) => {
-    setStoredUser(updatedUser);
-    setUser(updatedUser);
-    setIsBlocked(false);
-    setAuthError('');
+  const register = useCallback(async (payload: RegisterPayload) => {
+    const res = await signUp.email({
+      name: payload.name,
+      email: payload.email,
+      password: payload.password,
+      image: payload.avatar || payload.image,
+      bloodGroup: payload.bloodGroup,
+      district: payload.district,
+      upazila: payload.upazila,
+    });
+    if (res.error) throw new Error(res.error.message || "Unable to create account");
+    const u = toAuthUser(res.data?.user);
+    if (!u) throw new Error("Unable to load user session");
+    return u;
   }, []);
 
   const logout = useCallback(async () => {
-    await authClient.signOut().catch(() => undefined);
-    try {
-      await apiRequest('/auth/logout', { method: 'POST' });
-    } catch {
-      clearSession();
-      return;
-    }
-    clearSession();
-  }, [clearSession]);
+    await authClient.signOut();
+  }, []);
 
   const refreshUser = useCallback(async () => {
-    const token = getStoredToken();
-    if (!token) return;
+    await refetch();
+  }, [refetch]);
 
-    try {
-      const profile = await apiRequest<AuthUser>('/auth/me', { token });
-      setStoredUser(profile);
-      setUser(profile);
-      setIsBlocked(false);
-      setHasStoredToken(true);
-      setAuthError('');
-    } catch (error) {
-      if (isBlockedError(error)) {
-        markBlocked(getErrorMessage(error, 'Your account is blocked. Please contact an administrator.'));
-      } else if (isUnauthorizedError(error)) {
-        clearSession();
-      } else {
-        setHasStoredToken(Boolean(getStoredToken()));
-        setAuthError(getErrorMessage(error, 'Session check failed. Your session is preserved; please retry.'));
-      }
-    }
-  }, [clearSession, markBlocked]);
+  const updateUser = useCallback(() => {
+    void refetch();
+  }, [refetch]);
 
   const value = useMemo<AuthContextValue>(
     () => ({
       user,
-      isLoading,
-      isAuthenticated: Boolean(user && user.status === 'active'),
-      isBlocked,
-      hasStoredToken,
-      isSessionDegraded: Boolean(authError && user && hasStoredToken),
+      isLoading: isPending,
+      isAuthenticated: Boolean(user && user.status === "active"),
+      isBlocked: user?.status === "blocked",
+      hasStoredToken: Boolean(session),
+      isSessionDegraded: Boolean(authError && user),
       authError,
       login,
       register,
@@ -248,7 +111,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       logout,
       refreshUser,
     }),
-    [user, isLoading, isBlocked, hasStoredToken, authError, login, register, updateUser, logout, refreshUser]
+    [user, isPending, session, authError, login, register, updateUser, logout, refreshUser]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
@@ -257,7 +120,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 export function useAuth(): AuthContextValue {
   const context = useContext(AuthContext);
   if (!context) {
-    throw new Error('useAuth must be used within an AuthProvider');
+    throw new Error("useAuth must be used within an AuthProvider");
   }
   return context;
 }
