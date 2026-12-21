@@ -2,6 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useMemo } from "react";
 import { authClient, signIn, signUp, useSession } from "@/app/lib/auth-client";
+import { setStoredToken } from "@/lib/api";
 import type { AuthUser, RegisterPayload } from "@/types/auth";
 
 interface AuthContextValue {
@@ -60,9 +61,34 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const user = useMemo(() => toAuthUser(session?.user), [session]);
   const authError = error ? getErrorMessage(error, "Authentication error") : "";
 
+  const sessionData = session as
+    | { session?: { token?: unknown }; token?: unknown }
+    | null
+    | undefined;
+  const betterAuthToken =
+    typeof sessionData?.session?.token === "string"
+      ? sessionData.session.token
+      : typeof sessionData?.token === "string"
+        ? sessionData.token
+        : null;
+  if (typeof window !== "undefined") {
+    setStoredToken(betterAuthToken);
+  }
+
   const login = useCallback(async (email: string, password: string) => {
     const res = await signIn.email({ email, password });
     if (res.error) throw new Error(res.error.message || "Unable to log in");
+    const loginData = res.data as
+      | { token?: unknown; session?: { token?: unknown } }
+      | null
+      | undefined;
+    const token =
+      typeof loginData?.session?.token === "string"
+        ? loginData.session.token
+        : typeof loginData?.token === "string"
+          ? loginData.token
+          : null;
+    if (token) setStoredToken(token);
     const u = toAuthUser(res.data?.user);
     if (!u) throw new Error("Unable to load user session");
     return u;
@@ -79,13 +105,28 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       upazila: payload.upazila,
     });
     if (res.error) throw new Error(res.error.message || "Unable to create account");
+    const registerData = res.data as
+      | { token?: unknown; session?: { token?: unknown } }
+      | null
+      | undefined;
+    const token =
+      typeof registerData?.session?.token === "string"
+        ? registerData.session.token
+        : typeof registerData?.token === "string"
+          ? registerData.token
+          : null;
+    if (token) setStoredToken(token);
     const u = toAuthUser(res.data?.user);
     if (!u) throw new Error("Unable to load user session");
     return u;
   }, []);
 
   const logout = useCallback(async () => {
-    await authClient.signOut();
+    try {
+      await authClient.signOut();
+    } finally {
+      setStoredToken(null);
+    }
   }, []);
 
   const refreshUser = useCallback(async () => {
