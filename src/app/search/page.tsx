@@ -160,20 +160,28 @@ export default function SearchDonorsPage() {
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />
-      <main className="flex-1 bg-muted/25 py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="max-w-2xl">
-            <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              Search Blood Donors
-            </h1>
-            <p className="mt-2 text-muted-foreground">
-              Select a blood group, district, and upazila to find available donors near you.
-            </p>
+      <main className="flex-1">
+        <section className="page-hero">
+          <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
+            <div className="max-w-2xl space-y-3">
+              <span className="section-kicker w-fit">
+                <Search className="h-3.5 w-3.5" />
+                Find a donor
+              </span>
+              <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+                Search blood donors <span className="text-primary">near you</span>
+              </h1>
+              <p className="text-base leading-relaxed text-muted-foreground">
+                Filter by blood group and location to quickly connect with available donors across Bangladesh.
+              </p>
+            </div>
           </div>
+        </section>
 
-          <Card className="shadow-sm">
-            <CardHeader>
-              <CardTitle className="text-lg">Donor Filter</CardTitle>
+        <div className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
+          <Card className="rounded-3xl border-border/70 bg-white/85 shadow-[0_10px_35px_rgba(15,23,42,0.05)] backdrop-blur">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-lg font-semibold tracking-tight">Donor Filter</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               {geoError && (
@@ -184,7 +192,7 @@ export default function SearchDonorsPage() {
 
               <form
                 onSubmit={handleSearch}
-                className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 items-end"
+                className="grid items-end gap-4 sm:grid-cols-2 lg:grid-cols-4"
               >
                 <div className="space-y-2">
                   <Label>Blood Group</Label>
@@ -247,25 +255,28 @@ export default function SearchDonorsPage() {
                   </Select>
                 </div>
 
-                <Button type="submit" className="w-full gap-2" disabled={loading || geoLoading}>
+                <Button type="submit" className="h-10 w-full gap-2 rounded-xl" disabled={loading || geoLoading}>
                   {loading ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
                   ) : (
                     <Search className="h-4 w-4" />
                   )}
-                  Search
+                  Search Donors
                 </Button>
               </form>
             </CardContent>
           </Card>
 
           {!hasSearched ? (
-            <Card className="border-dashed p-10 text-center">
-              <p className="text-base font-medium text-foreground">
-                Select your search criteria and click Search
+            <Card className="rounded-3xl border-dashed border-primary/20 bg-white/60 p-12 text-center shadow-sm">
+              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                <Search className="h-6 w-6" />
+              </div>
+              <p className="text-lg font-semibold text-foreground">
+                Ready to find a lifesaving match
               </p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Matching active blood donors will appear here after you submit the form.
+              <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
+                Choose a blood group, district, or upazila and we&apos;ll show available donors here.
               </p>
             </Card>
           ) : (
@@ -277,7 +288,7 @@ export default function SearchDonorsPage() {
                     : `Found ${total} donor${total === 1 ? '' : 's'}`}
                 </h2>
                 {!loading && donors.length > 0 && (
-                  <Button variant="outline" onClick={handleDownloadPdf} className="gap-2">
+                  <Button variant="outline" onClick={handleDownloadPdf} className="gap-2 rounded-full">
                     <Download className="h-4 w-4" />
                     Download PDF
                   </Button>
@@ -289,11 +300,11 @@ export default function SearchDonorsPage() {
                   <Loader2 className="h-8 w-8 animate-spin text-primary" />
                 </div>
               ) : donors.length === 0 ? (
-                <Card className="p-10 text-center">
-                  <p className="font-semibold text-foreground">
+                <Card className="rounded-3xl p-12 text-center shadow-sm">
+                  <p className="text-lg font-semibold text-foreground">
                     No matching donors found
                   </p>
-                  <p className="mt-1 text-sm text-muted-foreground">
+                  <p className="mt-2 text-sm text-muted-foreground">
                     Try broadening your upazila or district selection.
                   </p>
                 </Card>
@@ -305,39 +316,39 @@ export default function SearchDonorsPage() {
                       return (
                         <Card
                           key={donor.id}
-                          className="flex h-full flex-col justify-between border-border/80 shadow-xs"
+                          className="group flex h-full flex-col justify-between rounded-3xl border-border/70 bg-white/85 shadow-[0_8px_30px_rgba(15,23,42,0.05)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(15,23,42,0.10)]"
                         >
-                          <CardHeader className="flex flex-row items-center justify-between gap-3">
+                          <CardHeader className="flex flex-row items-center justify-between gap-3 pb-3">
                             <div className="flex items-center gap-3">
-                              <Avatar className="h-12 w-12">
+                              <Avatar className="h-12 w-12 ring-2 ring-primary/10">
                                 {avatarUrl ? <AvatarImage src={avatarUrl} alt={donor.name} /> : null}
                                 <AvatarFallback className="bg-primary/10 text-primary font-semibold">
                                   {donor.name.slice(0, 2).toUpperCase()}
                                 </AvatarFallback>
                               </Avatar>
                               <div>
-                                <CardTitle className="text-base font-bold">
+                                <CardTitle className="text-base font-bold tracking-tight">
                                   {donor.name}
                                 </CardTitle>
-                                <p className="text-xs text-muted-foreground capitalize">
+                                <p className="text-xs capitalize text-muted-foreground">
                                   {donor.role}
                                 </p>
                               </div>
                             </div>
-                            <Badge className="gap-1 bg-primary text-primary-foreground">
+                            <Badge className="gap-1 rounded-full bg-primary px-2.5 py-1 text-primary-foreground shadow-sm">
                               <Droplet className="h-3 w-3" />
                               {donor.bloodGroup || 'N/A'}
                             </Badge>
                           </CardHeader>
-                          <CardContent className="space-y-2 text-sm text-muted-foreground">
-                            <div className="flex items-center gap-2">
-                              <MapPin className="h-4 w-4 text-primary shrink-0" />
-                              <span>
+                          <CardContent className="space-y-3 text-sm text-muted-foreground">
+                            <div className="flex items-center gap-2.5 rounded-xl bg-muted/50 px-3 py-2">
+                              <MapPin className="h-4 w-4 shrink-0 text-primary" />
+                              <span className="truncate">
                                 {donor.upazila || '-'}, {donor.district || '-'}
                               </span>
                             </div>
-                            <div className="flex items-center gap-2">
-                              <Mail className="h-4 w-4 text-primary shrink-0" />
+                            <div className="flex items-center gap-2.5 px-1">
+                              <Mail className="h-4 w-4 shrink-0 text-primary" />
                               <span className="truncate">{donor.email}</span>
                             </div>
                           </CardContent>

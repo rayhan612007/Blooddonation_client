@@ -7,12 +7,14 @@ import {
   Activity,
   ArrowRight,
   Clock,
+  Droplets,
   HeartHandshake,
   MapPin,
   PhoneCall,
   Search,
   Send,
   ShieldCheck,
+  Sparkles,
   UserPlus,
 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -29,26 +31,32 @@ const FEATURE_CARDS = [
     icon: ShieldCheck,
     title: 'Verified Donor Network',
     description:
-      'Every registered donor profile includes verified blood group and district-upazila location across Bangladesh.',
+      'Trusted donor profiles with blood group and local location details so responders can act with confidence.',
   },
   {
     icon: Clock,
     title: 'Real-Time Request Tracking',
     description:
-      'Track requests from pending to in-progress and completed so hospitals and families stay informed every minute.',
+      'Follow every request from pending to in-progress to done, keeping families and volunteers aligned.',
   },
   {
     icon: MapPin,
-    title: '64 Districts Coverage',
+    title: 'Nationwide Local Matching',
     description:
-      'Filter donors and urgent requests seamlessly down to the exact upazila for faster emergency response.',
+      'Search by district and upazila across Bangladesh to connect the right donor at the right moment.',
   },
   {
     icon: HeartHandshake,
-    title: 'Transparent Community Funding',
+    title: 'Community-Powered Support',
     description:
-      'Support blood drives, emergency transport, and awareness camps securely through Stripe-powered contributions.',
+      'Fund lifesaving coordination and outreach through a transparent, secure contribution experience.',
   },
+];
+
+const STATS = [
+  { value: '8', label: 'Blood groups', note: 'Full ABO & Rh coverage' },
+  { value: '64', label: 'Districts', note: 'Local search across Bangladesh' },
+  { value: '24/7', label: 'Coordination', note: 'Built for urgent moments' },
 ];
 
 export default function HomePage() {
@@ -73,77 +81,124 @@ export default function HomePage() {
       <Navbar />
 
       <main className="flex-1">
-        {/* Hero Banner */}
-        <section className="relative overflow-hidden border-b bg-gradient-to-br from-rose-50 via-background to-slate-50 py-16 sm:py-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid items-center gap-12 lg:grid-cols-2">
+        <section className="relative overflow-hidden border-b">
+          <div className="absolute inset-0 bg-[radial-gradient(900px_500px_at_15%_10%,rgba(244,63,94,0.16),transparent_60%),radial-gradient(700px_420px_at_85%_15%,rgba(14,165,233,0.10),transparent_60%),linear-gradient(180deg,rgba(255,241,242,0.9),rgba(255,255,255,1)_45%,rgba(248,250,252,1))]" />
+          <div className="absolute -left-24 top-24 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
+          <div className="absolute right-0 top-0 h-80 w-80 rounded-full bg-sky-200/30 blur-3xl" />
+          <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+            <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
               <motion.div
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45 }}
-                className="space-y-6"
+                transition={{ duration: 0.5 }}
+                className="space-y-7"
               >
-                <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-primary uppercase">
+                <span className="section-kicker w-fit">
                   <Activity className="h-3.5 w-3.5" />
                   Bangladesh Blood Donation Platform
                 </span>
-                <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-                  Donate Blood, <span className="text-primary">Save a Life</span> Today
-                </h1>
-                <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                  RoktoSetu bridges voluntary blood donors, volunteers, and patients in
-                  urgent need across all 64 districts of Bangladesh. One donation can
-                  rescue up to three lives.
-                </p>
-                <div className="flex flex-wrap items-center gap-4 pt-2">
-                  <Link href="/register" className={buttonVariants({ size: 'lg', className: 'gap-2 shadow-sm' })}>
+                <div className="space-y-5">
+                  <h1 className="max-w-3xl text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+                    Every drop matters.
+                    <span className="block text-primary">Every second counts.</span>
+                  </h1>
+                  <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                    RoktoSetu connects donors, volunteers, and families across Bangladesh with a
+                    fast, trusted way to find help when blood is needed most.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <Link
+                    href="/register"
+                    className={buttonVariants({
+                      size: 'lg',
+                      className: 'h-12 gap-2 rounded-full px-7 shadow-[0_14px_30px_rgba(225,29,72,0.24)]',
+                    })}
+                  >
                     <UserPlus className="h-4 w-4" />
-                    Join as a donor
+                    Join as a Donor
                   </Link>
-                  <Link href="/search" className={buttonVariants({ size: 'lg', variant: 'outline', className: 'gap-2' })}>
+                  <Link
+                    href="/search"
+                    className={buttonVariants({
+                      size: 'lg',
+                      variant: 'outline',
+                      className: 'h-12 gap-2 rounded-full bg-white/70 px-7 backdrop-blur hover:bg-white',
+                    })}
+                  >
                     <Search className="h-4 w-4" />
                     Search Donors
                   </Link>
                 </div>
+                <div className="grid gap-4 pt-4 sm:grid-cols-3">
+                  {STATS.map((stat) => (
+                    <div key={stat.label} className="rounded-2xl border bg-white/70 p-4 shadow-sm backdrop-blur">
+                      <p className="text-2xl font-extrabold tracking-tight text-foreground">{stat.value}</p>
+                      <p className="mt-1 text-sm font-semibold text-foreground">{stat.label}</p>
+                      <p className="mt-1 text-xs text-muted-foreground">{stat.note}</p>
+                    </div>
+                  ))}
+                </div>
               </motion.div>
 
               <motion.div
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                className="grid grid-cols-2 gap-4"
+                initial={{ opacity: 0, scale: 0.97, y: 10 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.1 }}
+                className="relative"
               >
-                <Card className="border-primary/15 bg-card/90 shadow-md">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-3xl font-extrabold text-primary">8</CardTitle>
-                    <CardDescription className="font-medium text-foreground">
-                      Blood Groups Supported
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent className="text-xs text-muted-foreground">
-                    A+, A-, B+, B-, AB+, AB-, O+, and O- matching across hospitals.
-                  </CardContent>
-                </Card>
-                <Card className="border-primary/15 bg-card/90 shadow-md">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-3xl font-extrabold text-primary">64</CardTitle>
-                    <CardDescription className="font-medium text-foreground">
-                      Districts & Upazilas
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent className="text-xs text-muted-foreground">
-                    Granular local search powered by complete Bangladesh geocode data.
-                  </CardContent>
-                </Card>
-                <Card className="col-span-2 border-primary/20 bg-primary text-primary-foreground shadow-lg">
-                  <CardContent className="flex items-center justify-between gap-4 p-6">
-                    <div>
-                      <p className="text-sm font-medium opacity-90">Need blood urgently?</p>
-                      <p className="text-xl font-bold">Browse active pending requests</p>
+                <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-primary/15 via-transparent to-sky-200/30 blur-2xl" />
+                <Card className="relative overflow-hidden rounded-[2rem] border-white/70 bg-white/80 shadow-[0_20px_60px_rgba(15,23,42,0.10)] backdrop-blur-xl">
+                  <CardHeader className="space-y-4 border-b bg-gradient-to-r from-rose-50/80 to-white p-6 sm:p-7">
+                    <div className="flex items-center justify-between gap-4">
+                      <span className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+                        <Sparkles className="h-3.5 w-3.5" />
+                        Trusted response network
+                      </span>
+                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-md">
+                        <Droplets className="h-5 w-5" />
+                      </div>
                     </div>
-                    <Link href="/donation-requests" className={buttonVariants({ variant: 'secondary', className: 'shrink-0 gap-1.5' })}>
-                      View Requests <ArrowRight className="h-4 w-4" />
-                    </Link>
+                    <div>
+                      <CardTitle className="text-2xl font-bold tracking-tight sm:text-3xl">
+                        Find help. Give hope.
+                      </CardTitle>
+                      <CardDescription className="mt-2 text-sm leading-relaxed sm:text-base">
+                        A modern platform built for urgent blood needs, local donor discovery, and community action.
+                      </CardDescription>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="space-y-4 p-6 sm:p-7">
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      {[
+                        { icon: ShieldCheck, title: 'Verified profiles', text: 'Role-based access and safe coordination.' },
+                        { icon: MapPin, title: 'Local matching', text: 'District and upazila level search.' },
+                        { icon: Clock, title: 'Live status', text: 'Track requests from start to finish.' },
+                        { icon: HeartHandshake, title: 'Community care', text: 'Support drives through funding.' },
+                      ].map((item) => {
+                        const Icon = item.icon;
+                        return (
+                          <div key={item.title} className="rounded-2xl border bg-background/70 p-4">
+                            <div className="flex items-center gap-3">
+                              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                                <Icon className="h-4 w-4" />
+                              </div>
+                              <p className="text-sm font-semibold text-foreground">{item.title}</p>
+                            </div>
+                            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{item.text}</p>
+                          </div>
+                        );
+                      })}
+                    </div>
+                    <div className="flex flex-col gap-3 rounded-2xl bg-slate-950 p-5 text-white sm:flex-row sm:items-center sm:justify-between">
+                      <div>
+                        <p className="text-sm text-slate-300">Need blood urgently?</p>
+                        <p className="mt-1 text-lg font-semibold">Browse active pending requests now</p>
+                      </div>
+                      <Link href="/donation-requests" className={buttonVariants({ variant: 'secondary', className: 'shrink-0 gap-1.5 rounded-full' })}>
+                        View Requests <ArrowRight className="h-4 w-4" />
+                      </Link>
+                    </div>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -151,40 +206,45 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Featured Section */}
-        <section className="py-16 sm:py-20 bg-background">
+        <section className="relative py-18 sm:py-24">
+          <div className="absolute inset-x-0 top-0 -z-10 h-full bg-[linear-gradient(180deg,rgba(255,255,255,0),rgba(255,241,242,0.55),rgba(255,255,255,0))]" />
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mx-auto max-w-2xl text-center space-y-3 mb-12">
+            <div className="mx-auto mb-14 max-w-2xl text-center">
+              <span className="section-kicker mb-4">
+                <Sparkles className="h-3.5 w-3.5" />
+                Why RoktoSetu
+              </span>
               <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                Why Choose RoktoSetu
+                Designed for trust when it matters most
               </h2>
-              <p className="text-muted-foreground">
-                Built for speed, trust, and coordination when every minute matters.
+              <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+                A calm, clear experience for donors, volunteers, and families during urgent situations.
               </p>
             </div>
 
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
               {FEATURE_CARDS.map((feature, index) => {
                 const Icon = feature.icon;
                 return (
                   <motion.div
                     key={feature.title}
-                    initial={{ opacity: 0, y: 16 }}
+                    initial={{ opacity: 0, y: 18 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.35, delay: index * 0.08 }}
                     className="flex"
                   >
-                    <Card className="flex w-full flex-col justify-between border-border/80 shadow-xs transition hover:border-primary/40 hover:shadow-md">
-                      <CardHeader className="space-y-3">
-                        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                    <Card className="group relative flex w-full flex-col overflow-hidden rounded-3xl border-border/70 bg-white/80 shadow-[0_8px_30px_rgba(15,23,42,0.05)] backdrop-blur transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(15,23,42,0.10)]">
+                      <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary/70 via-rose-300 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                      <CardHeader className="space-y-4 p-6">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/10">
                           <Icon className="h-5 w-5" />
                         </div>
-                        <CardTitle className="text-lg font-semibold leading-snug">
+                        <CardTitle className="text-xl font-semibold leading-snug tracking-tight">
                           {feature.title}
                         </CardTitle>
                       </CardHeader>
-                      <CardContent className="pt-0">
+                      <CardContent className="px-6 pb-6 pt-0">
                         <p className="text-sm leading-relaxed text-muted-foreground">
                           {feature.description}
                         </p>
@@ -197,44 +257,50 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Contact Us Section */}
-        <section id="contact" className="border-t bg-muted/35 py-16 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid gap-10 lg:grid-cols-5 items-start">
-              <div className="lg:col-span-2 space-y-5">
-                <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                  Contact Us
-                </h2>
-                <p className="text-muted-foreground leading-relaxed">
-                  Have questions about blood donation camps, urgent coordination, or
-                  volunteering? Reach our support desk anytime.
-                </p>
-                <Card className="border-primary/20 bg-card">
-                  <CardContent className="flex items-center gap-4 p-5">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary shrink-0">
+        <section id="contact" className="relative overflow-hidden border-t bg-slate-50/70 py-18 sm:py-24">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(500px_260px_at_0%_20%,rgba(244,63,94,0.10),transparent_65%),radial-gradient(500px_260px_at_100%_80%,rgba(14,165,233,0.08),transparent_65%)]" />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid items-start gap-10 lg:grid-cols-5">
+              <div className="space-y-6 lg:col-span-2">
+                <div>
+                  <span className="section-kicker mb-4">
+                    <HeartHandshake className="h-3.5 w-3.5" />
+                    We&apos;re here to help
+                  </span>
+                  <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+                    Contact our coordination team
+                  </h2>
+                  <p className="mt-4 leading-relaxed text-muted-foreground">
+                    Questions about donations, urgent requests, or volunteering? Send a message and we&apos;ll get back to you.
+                  </p>
+                </div>
+                <Card className="overflow-hidden rounded-3xl border-primary/15 bg-white/80 shadow-sm backdrop-blur">
+                  <CardContent className="flex items-center gap-4 p-6">
+                    <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-[0_10px_25px_rgba(225,29,72,0.25)]">
                       <PhoneCall className="h-6 w-6" />
                     </div>
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                         24/7 Emergency Helpline
                       </p>
-                      <p className="text-lg font-bold text-foreground">
+                      <p className="mt-1 text-xl font-bold tracking-tight text-foreground">
                         +880 1700-000999
                       </p>
+                      <p className="mt-1 text-xs text-muted-foreground">Available for urgent coordination support</p>
                     </div>
                   </CardContent>
                 </Card>
               </div>
 
-              <Card className="lg:col-span-3 shadow-sm">
-                <CardHeader>
-                  <CardTitle className="text-xl font-bold">Send Us a Message</CardTitle>
-                  <CardDescription>
-                    Fill out the form below and our volunteer team will get back to you.
+              <Card className="rounded-3xl border-border/70 bg-white/85 shadow-[0_16px_45px_rgba(15,23,42,0.08)] backdrop-blur lg:col-span-3">
+                <CardHeader className="space-y-2 p-6 sm:p-7">
+                  <CardTitle className="text-2xl font-bold tracking-tight">Send us a message</CardTitle>
+                  <CardDescription className="text-sm leading-relaxed">
+                    Share your details and our team will respond as soon as possible.
                   </CardDescription>
                 </CardHeader>
-                <CardContent>
-                  <form onSubmit={handleContactSubmit} className="space-y-4">
+                <CardContent className="p-6 pt-0 sm:p-7 sm:pt-0">
+                  <form onSubmit={handleContactSubmit} className="space-y-5">
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div className="space-y-2">
                         <Label htmlFor="contact-name">Your Name</Label>
@@ -243,6 +309,7 @@ export default function HomePage() {
                           placeholder="Enter your name"
                           value={contactName}
                           onChange={(e) => setContactName(e.target.value)}
+                          className="h-11 rounded-xl bg-white"
                           required
                         />
                       </div>
@@ -254,6 +321,7 @@ export default function HomePage() {
                           placeholder="you@example.com"
                           value={contactEmail}
                           onChange={(e) => setContactEmail(e.target.value)}
+                          className="h-11 rounded-xl bg-white"
                           required
                         />
                       </div>
@@ -262,14 +330,15 @@ export default function HomePage() {
                       <Label htmlFor="contact-message">Message</Label>
                       <Textarea
                         id="contact-message"
-                        rows={4}
+                        rows={5}
                         placeholder="How can we help you?"
                         value={contactMessage}
                         onChange={(e) => setContactMessage(e.target.value)}
+                        className="rounded-xl bg-white"
                         required
                       />
                     </div>
-                    <Button type="submit" className="gap-2">
+                    <Button type="submit" className="h-11 gap-2 rounded-full px-6">
                       <Send className="h-4 w-4" />
                       Send Message
                     </Button>

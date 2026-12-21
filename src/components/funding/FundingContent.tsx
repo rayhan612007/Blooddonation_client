@@ -225,22 +225,25 @@ export function FundingContent({ dashboard = false }: { dashboard?: boolean }) {
         </div>
       )}
 
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-            Small gifts, big impact
-          </p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            Community funding
-          </h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Every contribution helps keep lifesaving work moving.
-          </p>
+      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="space-y-3">
+          <span className="section-kicker w-fit">
+            <Heart className="h-3.5 w-3.5" />
+            Community support
+          </span>
+          <div>
+            <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+              Fund the mission, <span className="text-primary">fuel the response</span>
+            </h1>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Your contribution helps keep lifesaving coordination, outreach, and support moving across Bangladesh.
+            </p>
+          </div>
         </div>
         <Button
           size="lg"
           onClick={() => setModalOpen(true)}
-          className="gap-2"
+          className="h-11 gap-2 rounded-full px-6 shadow-[0_12px_28px_rgba(225,29,72,0.22)]"
           disabled={isBlocked}
         >
           <Heart className="h-4 w-4" />
@@ -248,17 +251,18 @@ export function FundingContent({ dashboard = false }: { dashboard?: boolean }) {
         </Button>
       </div>
 
-      <Card className="overflow-hidden border-0 bg-primary text-primary-foreground shadow-sm">
-        <CardContent className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+      <Card className="relative overflow-hidden rounded-3xl border-0 bg-slate-950 text-white shadow-[0_20px_50px_rgba(15,23,42,0.18)]">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(500px_220px_at_10%_10%,rgba(244,63,94,0.35),transparent_60%),radial-gradient(420px_220px_at_90%_20%,rgba(56,189,248,0.18),transparent_60%)]" />
+        <CardContent className="relative flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div className="flex items-center gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/15">
-              <DollarSign className="h-6 w-6" />
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/15 backdrop-blur">
+              <DollarSign className="h-7 w-7 text-rose-200" />
             </div>
             <div>
-              <p className="text-sm text-primary-foreground/80">
-                Total community contributions · USD
+              <p className="text-sm text-slate-300">
+                Total community contributions (USD)
               </p>
-              <p className="mt-1 text-3xl font-bold tracking-tight">
+              <p className="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">
                 {loadError
                   ? '—'
                   : data
@@ -269,9 +273,10 @@ export function FundingContent({ dashboard = false }: { dashboard?: boolean }) {
               </p>
             </div>
           </div>
-          <p className="text-sm text-primary-foreground/80 sm:text-right">
-            Raised by people like you <span aria-hidden="true">→</span>
-          </p>
+          <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-200 backdrop-blur">
+            Raised by people like you <span aria-hidden="true" className="text-rose-300">♥</span>
+            <p className="mt-1 text-xs text-slate-400">Secure payments powered by Stripe</p>
+          </div>
         </CardContent>
       </Card>
 
@@ -290,7 +295,7 @@ export function FundingContent({ dashboard = false }: { dashboard?: boolean }) {
           </p>
         </div>
 
-        <Card className="overflow-hidden shadow-xs">
+        <Card className="overflow-hidden rounded-3xl border-border/70 bg-white/80 shadow-[0_10px_35px_rgba(15,23,42,0.05)] backdrop-blur">
           <CardContent className="p-0">
             {loading ? (
               <div className="flex min-h-56 items-center justify-center">
@@ -299,12 +304,15 @@ export function FundingContent({ dashboard = false }: { dashboard?: boolean }) {
             ) : loadError ? (
               <div className="flex min-h-56 flex-col items-center justify-center gap-3 px-5 text-center">
                 <p className="text-sm text-destructive">{loadError}</p>
-                <Button variant="outline" onClick={refreshFunding}>
+                <Button variant="outline" onClick={refreshFunding} className="rounded-full">
                   Try again
                 </Button>
               </div>
             ) : !data?.fundings.length ? (
               <div className="flex min-h-56 flex-col items-center justify-center gap-2 px-5 text-center">
+                <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                  <Heart className="h-5 w-5" />
+                </div>
                 <p className="font-medium">No contributions yet</p>
                 <p className="text-sm text-muted-foreground">
                   Be the first to support the blood donation community.
