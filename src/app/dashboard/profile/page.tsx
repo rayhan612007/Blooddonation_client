@@ -211,8 +211,8 @@ function ProfileForm({ user }: { user: AuthUser }) {
         </Alert>
       )}
 
-      <Card className="overflow-hidden rounded-3xl border-border/70 bg-white/85 shadow-[0_10px_35px_rgba(15,23,42,0.05)] backdrop-blur">
-        <CardContent className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between">
+      <Card className="surface-card overflow-hidden">
+        <CardContent className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:text-left">
             <Avatar className="h-24 w-24 border-4 border-white shadow-md ring-1 ring-primary/10">
               {displayAvatar ? <AvatarImage src={displayAvatar} alt={user.name} /> : null}
@@ -266,8 +266,8 @@ function ProfileForm({ user }: { user: AuthUser }) {
       </Card>
 
       <form onSubmit={handleSave}>
-        <Card className="rounded-3xl border-border/70 bg-white/85 shadow-[0_10px_35px_rgba(15,23,42,0.05)] backdrop-blur">
-          <CardHeader className="flex flex-col gap-4 border-b sm:flex-row sm:items-start sm:justify-between">
+        <Card className="surface-card">
+          <CardHeader className="flex flex-col gap-4 border-b p-5 sm:flex-row sm:items-start sm:justify-between sm:p-6">
             <div className="space-y-1">
               <CardTitle className="text-lg tracking-tight">Profile information</CardTitle>
               <CardDescription>
@@ -294,7 +294,7 @@ function ProfileForm({ user }: { user: AuthUser }) {
             </div>
           </CardHeader>
 
-          <CardContent className="space-y-6 p-6">
+          <CardContent className="space-y-6 p-5 sm:p-6">
             <div className="grid gap-5 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label htmlFor="profile-name">Full name</Label>

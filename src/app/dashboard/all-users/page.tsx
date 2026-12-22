@@ -134,36 +134,93 @@ function AllUsersContent() {
     setPage(1);
   };
 
+  const renderUserActions = (u: AuthUser) =>
+    busyId === u.id ? (
+      <Loader2 className="ml-auto h-4 w-4 animate-spin text-primary" />
+    ) : (
+      <DropdownMenu>
+        <DropdownMenuTrigger
+          render={<Button variant="ghost" size="icon" aria-label="User actions" />}
+        >
+          <MoreVertical className="h-4 w-4" />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-48">
+          <DropdownMenuLabel>Manage User</DropdownMenuLabel>
+          <DropdownMenuSeparator />
+          {u.status === 'active' ? (
+            <DropdownMenuItem
+              onClick={() => handleStatusUpdate(u.id, 'blocked')}
+              className="text-destructive focus:text-destructive cursor-pointer gap-2"
+            >
+              <ShieldAlert className="h-4 w-4" />
+              Block
+            </DropdownMenuItem>
+          ) : (
+            <DropdownMenuItem
+              onClick={() => handleStatusUpdate(u.id, 'active')}
+              className="text-emerald-700 focus:text-emerald-700 cursor-pointer gap-2"
+            >
+              <ShieldCheck className="h-4 w-4" />
+              Unblock
+            </DropdownMenuItem>
+          )}
+
+          {u.role !== 'volunteer' && (
+            <DropdownMenuItem
+              onClick={() => handleRoleUpdate(u.id, 'volunteer')}
+              className="cursor-pointer gap-2"
+            >
+              <UserCheck className="h-4 w-4" />
+              Make Volunteer
+            </DropdownMenuItem>
+          )}
+
+          {u.role !== 'admin' && (
+            <DropdownMenuItem
+              onClick={() => handleRoleUpdate(u.id, 'admin')}
+              className="cursor-pointer gap-2"
+            >
+              <Shield className="h-4 w-4" />
+              Make Admin
+            </DropdownMenuItem>
+          )}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    );
+
   return (
     <div className="w-full space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">All Users</h1>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+          Administration
+        </p>
+        <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">All Users</h1>
+        <p className="mt-2 text-sm text-muted-foreground">
           Manage user roles and account statuses across the platform.
         </p>
       </div>
 
-      <Card className="shadow-xs">
+      <Card className="surface-card shadow-xs">
         <CardHeader className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <CardTitle className="text-lg">Registered Accounts</CardTitle>
             <CardDescription>Total users: {data?.total ?? 0}</CardDescription>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <form onSubmit={handleSearchSubmit} className="flex items-center gap-2">
+          <div className="grid grid-cols-[1fr_auto] gap-2 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-center lg:gap-3">
+            <form onSubmit={handleSearchSubmit} className="col-span-2 flex items-center gap-2 sm:col-span-2 lg:col-span-1">
               <Input
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search name or email..."
-                className="w-48 sm:w-56"
+                className="h-9 w-full sm:w-56"
               />
               <Button type="submit" variant="outline" size="icon" aria-label="Search users">
                 <Search className="h-4 w-4" />
               </Button>
             </form>
 
-            <div className="w-36">
+            <div className="w-full lg:w-36">
               <Select
                 value={roleFilter}
                 onValueChange={(val) => {
@@ -184,7 +241,7 @@ function AllUsersContent() {
               </Select>
             </div>
 
-            <div className="w-36">
+            <div className="w-full lg:w-36">
               <Select
                 value={statusFilter}
                 onValueChange={(val) => {
@@ -217,7 +274,43 @@ function AllUsersContent() {
             </p>
           ) : (
             <>
-              <div className="overflow-x-auto">
+              <div className="space-y-3 md:hidden">
+                {data.users.map((u) => {
+                  const avatarUrl = u.avatar || u.image;
+                  return (
+                    <div key={u.id} className="flex items-center gap-3 rounded-2xl border bg-white/80 p-4 shadow-xs">
+                      <Avatar className="h-11 w-11 shrink-0 border border-primary/10">
+                        {avatarUrl ? <AvatarImage src={avatarUrl} alt={u.name} /> : null}
+                        <AvatarFallback className="bg-primary/10 text-primary text-xs font-semibold">
+                          {u.name.slice(0, 2).toUpperCase()}
+                        </AvatarFallback>
+                      </Avatar>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate font-semibold">{u.name}</p>
+                        <p className="truncate text-xs text-muted-foreground">{u.email}</p>
+                        <div className="mt-2 flex flex-wrap gap-1.5">
+                          <Badge variant="secondary" className="rounded-full capitalize">
+                            {u.role}
+                          </Badge>
+                          <Badge
+                            variant="outline"
+                            className={`rounded-full capitalize ${
+                              u.status === 'active'
+                                ? 'border-emerald-200 bg-emerald-100 text-emerald-800'
+                                : 'border-rose-200 bg-rose-100 text-rose-800'
+                            }`}
+                          >
+                            {u.status}
+                          </Badge>
+                        </div>
+                      </div>
+                      {renderUserActions(u)}
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="hidden overflow-x-auto md:block">
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -261,60 +354,7 @@ function AllUsersContent() {
                               {u.status}
                             </Badge>
                           </TableCell>
-                          <TableCell className="text-right">
-                            {busyId === u.id ? (
-                              <Loader2 className="ml-auto h-4 w-4 animate-spin text-primary" />
-                            ) : (
-                              <DropdownMenu>
-                                <DropdownMenuTrigger
-                                  render={<Button variant="ghost" size="icon" aria-label="User actions" />}
-                                >
-                                  <MoreVertical className="h-4 w-4" />
-                                </DropdownMenuTrigger>
-                                <DropdownMenuContent align="end" className="w-48">
-                                  <DropdownMenuLabel>Manage User</DropdownMenuLabel>
-                                  <DropdownMenuSeparator />
-                                  {u.status === 'active' ? (
-                                    <DropdownMenuItem
-                                      onClick={() => handleStatusUpdate(u.id, 'blocked')}
-                                      className="text-destructive focus:text-destructive cursor-pointer gap-2"
-                                    >
-                                      <ShieldAlert className="h-4 w-4" />
-                                      Block
-                                    </DropdownMenuItem>
-                                  ) : (
-                                    <DropdownMenuItem
-                                      onClick={() => handleStatusUpdate(u.id, 'active')}
-                                      className="text-emerald-700 focus:text-emerald-700 cursor-pointer gap-2"
-                                    >
-                                      <ShieldCheck className="h-4 w-4" />
-                                      Unblock
-                                    </DropdownMenuItem>
-                                  )}
-
-                                  {u.role !== 'volunteer' && (
-                                    <DropdownMenuItem
-                                      onClick={() => handleRoleUpdate(u.id, 'volunteer')}
-                                      className="cursor-pointer gap-2"
-                                    >
-                                      <UserCheck className="h-4 w-4" />
-                                      Make Volunteer
-                                    </DropdownMenuItem>
-                                  )}
-
-                                  {u.role !== 'admin' && (
-                                    <DropdownMenuItem
-                                      onClick={() => handleRoleUpdate(u.id, 'admin')}
-                                      className="cursor-pointer gap-2"
-                                    >
-                                      <Shield className="h-4 w-4" />
-                                      Make Admin
-                                    </DropdownMenuItem>
-                                  )}
-                                </DropdownMenuContent>
-                              </DropdownMenu>
-                            )}
-                          </TableCell>
+                          <TableCell className="text-right">{renderUserActions(u)}</TableCell>
                         </TableRow>
                       );
                     })}

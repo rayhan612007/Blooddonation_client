@@ -243,7 +243,7 @@ export function FundingContent({ dashboard = false }: { dashboard?: boolean }) {
         <Button
           size="lg"
           onClick={() => setModalOpen(true)}
-          className="h-11 gap-2 rounded-full px-6 shadow-[0_12px_28px_rgba(225,29,72,0.22)]"
+          className="h-11 w-full gap-2 rounded-full px-6 shadow-[0_12px_28px_rgba(225,29,72,0.22)] sm:w-auto"
           disabled={isBlocked}
         >
           <Heart className="h-4 w-4" />
@@ -320,7 +320,35 @@ export function FundingContent({ dashboard = false }: { dashboard?: boolean }) {
               </div>
             ) : (
               <>
-                <div className="overflow-x-auto">
+                <div className="space-y-3 p-4 md:hidden">
+                  {data.fundings.map((item) => (
+                    <div
+                      key={item.id}
+                      className="flex items-center gap-3 rounded-2xl border bg-white/80 p-3.5 shadow-xs"
+                    >
+                      <Avatar className="h-10 w-10 shrink-0 border border-primary/10 bg-primary/5">
+                        <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">
+                          {item.userName
+                            .trim()
+                            .split(/\s+/)
+                            .slice(0, 2)
+                            .map((part) => part[0] ?? '')
+                            .join('')
+                            .toUpperCase() || '?'}
+                        </AvatarFallback>
+                      </Avatar>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate font-medium">{item.userName}</p>
+                        <p className="text-xs text-muted-foreground">{formatDate(item.createdAt)}</p>
+                      </div>
+                      <p className="shrink-0 font-semibold text-primary">
+                        {formatCurrency(item.amount, item.currency)}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="hidden overflow-x-auto md:block">
                   <Table>
                     <TableHeader>
                       <TableRow>
@@ -390,9 +418,9 @@ export function FundingContent({ dashboard = false }: { dashboard?: boolean }) {
       </section>
 
       <Dialog open={modalOpen} onOpenChange={setModalOpen} modal={false}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="rounded-3xl p-5 sm:max-w-md sm:p-6">
           <DialogHeader>
-            <DialogTitle>Give Fund to RoktoSetu</DialogTitle>
+            <DialogTitle className="text-xl">Give Fund to RoktoSetu</DialogTitle>
             <DialogDescription>
               You will be redirected to secure Stripe checkout to complete your payment.
             </DialogDescription>
@@ -400,13 +428,14 @@ export function FundingContent({ dashboard = false }: { dashboard?: boolean }) {
           <form onSubmit={handleCheckout} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="funding-amount">Select Amount (USD)</Label>
-              <div className="flex flex-wrap gap-2">
+              <div className="grid grid-cols-5 gap-2">
                 {PRESET_AMOUNTS.map((preset) => (
                   <Button
                     key={preset}
                     type="button"
                     size="sm"
                     variant={amount === preset ? 'default' : 'outline'}
+                    className="h-9 px-1"
                     onClick={() => setAmount(preset)}
                   >
                     ${preset}

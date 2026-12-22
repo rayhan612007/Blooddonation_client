@@ -112,15 +112,203 @@ export function DonationRequestsTable({
     );
   }
 
+  const renderActions = (req: DonationRequest) => (
+    <div className="flex items-center justify-end gap-1.5 flex-wrap">
+      {busyId === req.id ? (
+        <Loader2 className="h-4 w-4 animate-spin text-primary" />
+      ) : mode === 'volunteer' && isBlocked ? (
+        <span className="text-xs text-muted-foreground">Access restricted</span>
+      ) : mode === 'volunteer' ? (
+        <Select
+          value={req.status}
+          disabled={req.status === 'done' || req.status === 'canceled'}
+          onValueChange={(val) => {
+            if (val && val !== req.status) {
+              handleStatusChange(req.id, val as DonationStatus);
+            }
+          }}
+        >
+          <SelectTrigger className="h-8 w-[130px] text-xs">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="pending">pending</SelectItem>
+            <SelectItem value="inprogress">inprogress</SelectItem>
+            <SelectItem value="done">done</SelectItem>
+            <SelectItem value="canceled">canceled</SelectItem>
+          </SelectContent>
+        </Select>
+      ) : compact ? (
+        <>
+          <Link
+            href={`/donation-requests/${req.id}`}
+            className={buttonVariants({
+              size: 'xs',
+              variant: 'ghost',
+              className: 'font-normal text-muted-foreground',
+            })}
+          >
+            View
+          </Link>
+          {canManage && (
+            <>
+              <Link
+                href={`/dashboard/edit-donation-request/${req.id}`}
+                className={buttonVariants({
+                  size: 'xs',
+                  variant: 'ghost',
+                  className: 'font-normal text-muted-foreground',
+                })}
+              >
+                Edit
+              </Link>
+              <Button
+                size="xs"
+                variant="ghost"
+                className="font-normal text-destructive hover:bg-destructive/10 hover:text-destructive"
+                onClick={() => setDeleteTarget(req)}
+              >
+                Delete
+              </Button>
+              {req.status === 'inprogress' && (
+                <>
+                  <Button
+                    size="xs"
+                    variant="ghost"
+                    className="font-normal text-emerald-700 hover:bg-emerald-50 hover:text-emerald-800"
+                    onClick={() => handleStatusChange(req.id, 'done')}
+                  >
+                    Done
+                  </Button>
+                  <Button
+                    size="xs"
+                    variant="ghost"
+                    className="font-normal text-muted-foreground"
+                    onClick={() => handleStatusChange(req.id, 'canceled')}
+                  >
+                    Cancel
+                  </Button>
+                </>
+              )}
+            </>
+          )}
+        </>
+      ) : (
+        <>
+          {canManage && (
+            <>
+              {req.status === 'inprogress' && (
+                <>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="h-8 gap-1 border-emerald-300 text-emerald-700 hover:bg-emerald-50"
+                    onClick={() => handleStatusChange(req.id, 'done')}
+                  >
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    Done
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="h-8 gap-1 border-rose-300 text-rose-700 hover:bg-rose-50"
+                    onClick={() => handleStatusChange(req.id, 'canceled')}
+                  >
+                    <XCircle className="h-3.5 w-3.5" />
+                    Cancel
+                  </Button>
+                </>
+              )}
+
+              <Link
+                href={`/dashboard/edit-donation-request/${req.id}`}
+                title="Edit request"
+                className={buttonVariants({
+                  size: 'sm',
+                  variant: 'outline',
+                  className: 'h-8',
+                })}
+              >
+                <Edit className="h-3.5 w-3.5" />
+              </Link>
+              <Button
+                size="sm"
+                variant="outline"
+                className="h-8 text-destructive hover:bg-destructive/10"
+                onClick={() => setDeleteTarget(req)}
+                title="Delete request"
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+              </Button>
+            </>
+          )}
+          <Link
+            href={`/donation-requests/${req.id}`}
+            title="View details"
+            className={buttonVariants({ size: 'sm', variant: 'secondary', className: 'h-8' })}
+          >
+            <Eye className="h-3.5 w-3.5" />
+          </Link>
+        </>
+      )}
+    </div>
+  );
+
   return (
     <>
       {isBlocked && (
-        <div className="mb-4 flex items-center gap-3 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive">
+        <div className="mb-4 flex items-center gap-3 rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive">
           <AlertTriangle className="h-5 w-5 shrink-0" />
           <span>Your account is blocked. Request management actions are disabled.</span>
         </div>
       )}
-      <div className="overflow-x-auto">
+
+      <div className="space-y-3 md:hidden">
+        {requests.map((req) => (
+          <div key={req.id} className="rounded-2xl border bg-white/80 p-4 shadow-xs">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <p className="truncate font-semibold">{req.recipientName}</p>
+                <p className="mt-1 truncate text-xs text-muted-foreground">
+                  {req.recipientDistrict}, {req.recipientUpazila}
+                </p>
+              </div>
+              <Badge className="shrink-0 bg-primary text-primary-foreground">
+                {req.bloodGroup}
+              </Badge>
+            </div>
+
+            <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
+              <div className="rounded-xl bg-muted/40 px-3 py-2">
+                <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Date</p>
+                <p className="mt-0.5 font-medium">{req.donationDate}</p>
+              </div>
+              <div className="rounded-xl bg-muted/40 px-3 py-2">
+                <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Time</p>
+                <p className="mt-0.5 font-medium">{req.donationTime}</p>
+              </div>
+            </div>
+
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+              <Badge
+                variant="outline"
+                className={`capitalize ${STATUS_BADGE_MAP[req.status]}`}
+              >
+                {STATUS_LABEL_MAP[req.status]}
+              </Badge>
+              {req.status === 'inprogress' && req.donorInfo && (
+                <p className="truncate text-xs text-muted-foreground">
+                  Donor: <span className="font-medium text-foreground">{req.donorInfo.name}</span>
+                </p>
+              )}
+            </div>
+
+            <div className="mt-3 flex justify-end border-t pt-3">{renderActions(req)}</div>
+          </div>
+        ))}
+      </div>
+
+      <div className="hidden overflow-x-auto md:block">
         <Table>
           <TableHeader>
             <TableRow>
@@ -198,7 +386,7 @@ export function DonationRequestsTable({
                         variant="outline"
                         className={`capitalize ${STATUS_BADGE_MAP[req.status]}`}
                       >
-                        {req.status}
+                        {STATUS_LABEL_MAP[req.status]}
                       </Badge>
                     </TableCell>
                     <TableCell className="text-xs">
@@ -213,147 +401,7 @@ export function DonationRequestsTable({
                     </TableCell>
                   </>
                 )}
-                <TableCell>
-                  <div className="flex items-center justify-end gap-1.5 flex-wrap">
-                    {busyId === req.id ? (
-                      <Loader2 className="h-4 w-4 animate-spin text-primary" />
-                    ) : mode === 'volunteer' && isBlocked ? (
-                      <span className="text-xs text-muted-foreground">Access restricted</span>
-                    ) : mode === 'volunteer' ? (
-                      <Select
-                        value={req.status}
-                        disabled={req.status === 'done' || req.status === 'canceled'}
-                        onValueChange={(val) => {
-                          if (val && val !== req.status) {
-                            handleStatusChange(req.id, val as DonationStatus);
-                          }
-                        }}
-                      >
-                        <SelectTrigger className="h-8 w-[130px] text-xs">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="pending">pending</SelectItem>
-                          <SelectItem value="inprogress">inprogress</SelectItem>
-                          <SelectItem value="done">done</SelectItem>
-                          <SelectItem value="canceled">canceled</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    ) : compact ? (
-                      <>
-                        <Link
-                          href={`/donation-requests/${req.id}`}
-                          className={buttonVariants({
-                            size: 'xs',
-                            variant: 'ghost',
-                            className: 'font-normal text-muted-foreground',
-                          })}
-                        >
-                          View
-                        </Link>
-                        {canManage && (
-                          <>
-                            <Link
-                              href={`/dashboard/edit-donation-request/${req.id}`}
-                              className={buttonVariants({
-                                size: 'xs',
-                                variant: 'ghost',
-                                className: 'font-normal text-muted-foreground',
-                              })}
-                            >
-                              Edit
-                            </Link>
-                            <Button
-                              size="xs"
-                              variant="ghost"
-                              className="font-normal text-destructive hover:bg-destructive/10 hover:text-destructive"
-                              onClick={() => setDeleteTarget(req)}
-                            >
-                              Delete
-                            </Button>
-                            {req.status === 'inprogress' && (
-                              <>
-                                <Button
-                                  size="xs"
-                                  variant="ghost"
-                                  className="font-normal text-emerald-700 hover:bg-emerald-50 hover:text-emerald-800"
-                                  onClick={() => handleStatusChange(req.id, 'done')}
-                                >
-                                  Done
-                                </Button>
-                                <Button
-                                  size="xs"
-                                  variant="ghost"
-                                  className="font-normal text-muted-foreground"
-                                  onClick={() => handleStatusChange(req.id, 'canceled')}
-                                >
-                                  Cancel
-                                </Button>
-                              </>
-                            )}
-                          </>
-                        )}
-                      </>
-                    ) : (
-                      <>
-                        {canManage && (
-                          <>
-                            {req.status === 'inprogress' && (
-                              <>
-                                <Button
-                                  size="sm"
-                                  variant="outline"
-                                  className="h-8 gap-1 border-emerald-300 text-emerald-700 hover:bg-emerald-50"
-                                  onClick={() => handleStatusChange(req.id, 'done')}
-                                >
-                                  <CheckCircle2 className="h-3.5 w-3.5" />
-                                  Done
-                                </Button>
-                                <Button
-                                  size="sm"
-                                  variant="outline"
-                                  className="h-8 gap-1 border-rose-300 text-rose-700 hover:bg-rose-50"
-                                  onClick={() => handleStatusChange(req.id, 'canceled')}
-                                >
-                                  <XCircle className="h-3.5 w-3.5" />
-                                  Cancel
-                                </Button>
-                              </>
-                            )}
-
-                            <Link
-                              href={`/dashboard/edit-donation-request/${req.id}`}
-                              title="Edit request"
-                              className={buttonVariants({
-                                size: 'sm',
-                                variant: 'outline',
-                                className: 'h-8',
-                              })}
-                            >
-                              <Edit className="h-3.5 w-3.5" />
-                            </Link>
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              className="h-8 text-destructive hover:bg-destructive/10"
-                              onClick={() => setDeleteTarget(req)}
-                              title="Delete request"
-                            >
-                              <Trash2 className="h-3.5 w-3.5" />
-                            </Button>
-                          </>
-                        )}
-                        <Link
-                          href={`/donation-requests/${req.id}`}
-                          title="View details"
-                          className={buttonVariants({ size: 'sm', variant: 'secondary', className: 'h-8' })}
-                        >
-                          <Eye className="h-3.5 w-3.5" />
-                        </Link>
-                      </>
-                    )}
-                  </div>
-                </TableCell>
+                <TableCell>{renderActions(req)}</TableCell>
               </TableRow>
             ))}
           </TableBody>

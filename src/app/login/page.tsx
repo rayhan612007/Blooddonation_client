@@ -89,8 +89,8 @@ export default function LoginPage() {
 
   return (
     <AuthShell>
-      <Card className="w-full max-w-md shadow-lg">
-        <CardHeader className="space-y-1">
+      <Card className="w-full max-w-md rounded-3xl border-border/70 p-1 shadow-xl sm:p-2">
+        <CardHeader className="space-y-1 px-5 pt-5 sm:px-6 sm:pt-6">
           <CardTitle className="text-2xl font-bold">Log in</CardTitle>
           <CardDescription>Access your blood donation dashboard</CardDescription>
         </CardHeader>

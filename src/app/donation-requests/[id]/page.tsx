@@ -117,7 +117,7 @@ function RequestDetailsContent() {
   }
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8 space-y-6">
+    <div className="mx-auto w-full max-w-4xl space-y-5 px-4 py-6 sm:space-y-6 sm:px-6 sm:py-10 lg:px-8">
       <Button variant="ghost" onClick={() => router.back()} className="gap-2 pl-0">
         <ArrowLeft className="h-4 w-4" />
         Back
@@ -242,7 +242,7 @@ function RequestDetailsContent() {
                 <Button
                   size="lg"
                   onClick={() => setModalOpen(true)}
-                  className="gap-2"
+                  className="h-10 w-full gap-2 sm:w-auto"
                 >
                   <HeartHandshake className="h-4 w-4" />
                   Donate

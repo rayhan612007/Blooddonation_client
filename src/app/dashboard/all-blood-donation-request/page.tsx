@@ -68,17 +68,20 @@ function AllDonationRequestsContent() {
   return (
     <div className="w-full space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+          Coordination
+        </p>
+        <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
           All Blood Donation Requests
         </h1>
-        <p className="text-sm text-muted-foreground">
+        <p className="mt-2 text-sm text-muted-foreground">
           {user?.role === 'admin'
             ? 'View, filter, edit, update status, or remove any blood donation request.'
             : 'View and filter all blood donation requests and update their donation status.'}
         </p>
       </div>
 
-      <Card className="shadow-xs">
+      <Card className="surface-card shadow-xs">
         <CardHeader className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <CardTitle className="text-lg">All Requests</CardTitle>

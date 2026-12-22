@@ -93,10 +93,10 @@ export default function CreateDonationRequestPage() {
 
   return (
     <PrivateRoute allowedRoles={['donor', 'admin']}>
-      <div className="mx-auto max-w-3xl space-y-6">
+      <div className="mx-auto w-full max-w-3xl space-y-6">
       {isBlocked && (
-        <div className="flex items-center gap-3 rounded-xl border border-destructive/40 bg-destructive/10 p-4 text-sm text-destructive">
-          <AlertTriangle className="h-5 w-5 shrink-0" />
+        <div className="flex items-start gap-3 rounded-xl border border-destructive/40 bg-destructive/10 p-4 text-sm text-destructive">
+          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" />
           <span>
             Your account status is currently <strong>blocked</strong>. Only active users
             can create blood donation requests.
@@ -104,30 +104,42 @@ export default function CreateDonationRequestPage() {
         </div>
       )}
 
-      <Card className="shadow-sm">
-        <CardHeader>
-          <CardTitle className="text-2xl font-bold">Create Donation Request</CardTitle>
+      <Card className="surface-card overflow-hidden">
+        <CardHeader className="border-b bg-gradient-to-r from-rose-50/70 to-white p-5 sm:p-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+            Donation request
+          </p>
+          <CardTitle className="text-2xl font-bold tracking-tight">Create Donation Request</CardTitle>
           <CardDescription>
             Submit patient and hospital details to notify eligible donors nearby.
           </CardDescription>
         </CardHeader>
 
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="grid gap-4 sm:grid-cols-2">
+        <CardContent className="p-5 sm:p-6">
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="space-y-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                Requester
+              </p>
+              <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label>Requester Name</Label>
                 <Input value={user.name} readOnly className="bg-muted" />
               </div>
-              <div className="space-y-2">
-                <Label>Requester Email</Label>
-                <Input value={user.email} readOnly className="bg-muted" />
+                <div className="space-y-2">
+                  <Label>Requester Email</Label>
+                  <Input value={user.email} readOnly className="bg-muted" />
+                </div>
               </div>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2">
-                <Label htmlFor="recipientName">Recipient Name</Label>
+            <div className="space-y-4 border-t pt-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                Patient &amp; location
+              </p>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <Label htmlFor="recipientName">Recipient Name</Label>
                 <Input
                   id="recipientName"
                   placeholder="Patient full name"
@@ -233,10 +245,15 @@ export default function CreateDonationRequestPage() {
                 />
               </div>
             </div>
+            </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2">
-                <Label htmlFor="donationDate">Donation Date</Label>
+            <div className="space-y-4 border-t pt-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                Schedule &amp; message
+              </p>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <Label htmlFor="donationDate">Donation Date</Label>
                 <Input
                   id="donationDate"
                   type="date"
@@ -271,8 +288,13 @@ export default function CreateDonationRequestPage() {
                 required
               />
             </div>
+            </div>
 
-            <Button type="submit" disabled={submitting || isBlocked} className="w-full gap-2">
+            <Button
+              type="submit"
+              disabled={submitting || isBlocked}
+              className="h-11 w-full gap-2 rounded-full sm:w-auto sm:px-8"
+            >
               {submitting ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (

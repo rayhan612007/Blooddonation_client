@@ -86,8 +86,8 @@ export default function PublicDonationRequestsPage() {
                   Browse active requests from patients and families who need help now.
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="w-44">
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                <div className="w-full sm:w-44">
                   <Select
                     value={bloodGroup}
                     onValueChange={(val) => {
@@ -112,7 +112,7 @@ export default function PublicDonationRequestsPage() {
                 {user &&
                   user.status !== 'blocked' &&
                   (user.role === 'donor' || user.role === 'admin') && (
-                    <Link href="/dashboard/create-donation-request" className={buttonVariants({ className: 'rounded-full px-5' })}>
+                    <Link href="/dashboard/create-donation-request" className={buttonVariants({ className: 'w-full rounded-full px-5 sm:w-auto' })}>
                       Create Request
                     </Link>
                   )}
@@ -137,7 +137,7 @@ export default function PublicDonationRequestsPage() {
               <Loader2 className="h-8 w-8 animate-spin text-primary" />
             </div>
           ) : requests.length === 0 ? (
-            <Card className="rounded-3xl border-dashed border-primary/20 bg-white/70 p-14 text-center shadow-sm">
+            <Card className="rounded-3xl border-dashed border-primary/20 bg-white/70 p-8 text-center shadow-sm sm:p-14">
               <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
                 <Droplet className="h-6 w-6" />
               </div>

@@ -118,7 +118,7 @@ export default function DashboardHomePage() {
           {user.status === 'active' && (
             <Link
               href="/dashboard/create-donation-request"
-              className={buttonVariants({ className: 'shrink-0 gap-2' })}
+              className={buttonVariants({ className: 'w-full shrink-0 gap-2 sm:w-auto' })}
             >
               <PlusCircle className="h-4 w-4" />
               New request
@@ -145,7 +145,7 @@ export default function DashboardHomePage() {
               </Card>
             ) : donorData?.recentRequests.length ? (
               <Card className="min-w-0 shadow-xs">
-                <CardHeader className="flex flex-row items-center justify-between gap-4">
+                <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                   <div>
                     <CardDescription className="text-xs font-semibold uppercase tracking-[0.16em]">
                       Your activity
@@ -246,7 +246,7 @@ export default function DashboardHomePage() {
     <div className="w-full space-y-8">
       <Card className="relative overflow-hidden rounded-3xl border-0 bg-slate-950 text-white shadow-[0_20px_50px_rgba(15,23,42,0.18)]">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(600px_260px_at_10%_10%,rgba(244,63,94,0.35),transparent_60%),radial-gradient(420px_220px_at_90%_20%,rgba(56,189,248,0.16),transparent_60%)]" />
-        <CardContent className="relative flex flex-col gap-5 p-6 sm:flex-row sm:items-end sm:justify-between sm:p-8">
+        <CardContent className="relative flex flex-col gap-5 p-5 sm:flex-row sm:items-end sm:justify-between sm:p-8">
           <div className="space-y-3">
             <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-rose-100">
               <Droplets className="h-3.5 w-3.5" />
@@ -340,7 +340,7 @@ export default function DashboardHomePage() {
               </CardHeader>
               <CardContent>
                 <Tabs defaultValue="daily">
-                  <TabsList className="mb-4">
+                  <TabsList className="no-scrollbar mb-4 flex max-w-full overflow-x-auto">
                     <TabsTrigger value="daily">Daily</TabsTrigger>
                     <TabsTrigger value="weekly">Weekly</TabsTrigger>
                     <TabsTrigger value="monthly">Monthly</TabsTrigger>
@@ -350,7 +350,7 @@ export default function DashboardHomePage() {
                     <TabsContent
                       key={period}
                       value={period}
-                      className="h-[280px] w-full min-w-0 flex-none"
+                      className="h-[220px] w-full min-w-0 flex-none sm:h-[280px]"
                     >
                       <div className="h-full w-full min-w-0">
                         <ResponsiveContainer width="100%" height="100%">
@@ -389,7 +389,7 @@ export default function DashboardHomePage() {
                 <CardDescription>Current request pipeline</CardDescription>
               </CardHeader>
               <CardContent className="space-y-5">
-                <div className="h-[220px]">
+                <div className="h-[200px] sm:h-[220px]">
                   <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                     <BarChart
                       data={[

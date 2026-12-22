@@ -89,7 +89,7 @@ function MyDonationRequestsContent() {
         </div>
         <Link
           href="/dashboard/create-donation-request"
-          className={buttonVariants({ className: 'shrink-0 gap-2' })}
+          className={buttonVariants({ className: 'w-full shrink-0 gap-2 sm:w-auto' })}
         >
           <PlusCircle className="h-4 w-4" />
           New request
@@ -100,7 +100,7 @@ function MyDonationRequestsContent() {
         <CardHeader className="border-b p-4 sm:p-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div
-              className="flex min-w-0 items-center gap-1 overflow-x-auto"
+              className="no-scrollbar flex min-w-0 items-center gap-1 overflow-x-auto"
               role="tablist"
               aria-label="Filter donation requests by status"
             >

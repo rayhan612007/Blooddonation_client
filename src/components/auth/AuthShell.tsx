@@ -17,7 +17,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
   return (
     <main className="min-h-screen bg-[linear-gradient(180deg,#fff7f8_0%,#ffffff_35%,#f8fafc_100%)]">
       <div className="mx-auto flex min-h-screen w-full max-w-[1600px] flex-col lg:flex-row">
-        <aside className="relative min-h-[320px] w-full overflow-hidden bg-slate-950 lg:min-h-screen lg:w-[46%]">
+        <aside className="relative min-h-[220px] w-full overflow-hidden bg-slate-950 sm:min-h-[280px] lg:min-h-screen lg:w-[46%]">
           <Image
             src="/blood-donation-side.svg"
             alt="Blood donation illustration"
@@ -30,7 +30,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-rose-950/45 to-slate-950/20 lg:bg-gradient-to-r lg:from-slate-950/35 lg:via-rose-950/35 lg:to-slate-950/70" />
           <div className="absolute -left-16 top-20 h-56 w-56 rounded-full bg-primary/25 blur-3xl" />
 
-          <div className="relative z-10 flex h-full flex-col justify-between p-6 sm:p-8 lg:p-12">
+          <div className="relative z-10 flex h-full flex-col justify-between gap-6 p-5 sm:p-8 lg:p-12">
             <Link
               href="/"
               className={buttonVariants({
@@ -49,14 +49,14 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
                 RoktoSetu Network
               </span>
               <div className="space-y-3">
-                <h2 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+                <h2 className="text-2xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
                   One donation can save up to three lives.
                 </h2>
-                <p className="max-w-sm text-sm leading-relaxed text-slate-200/90 lg:text-base">
+                <p className="hidden max-w-sm text-sm leading-relaxed text-slate-200/90 sm:block lg:text-base">
                   Join a trusted community connecting donors, volunteers, and patients across Bangladesh.
                 </p>
               </div>
-              <div className="flex flex-wrap gap-2 pt-1">
+              <div className="hidden flex-wrap gap-2 pt-1 sm:flex">
                 {HIGHLIGHTS.map(({ icon: Icon, label }) => (
                   <span
                     key={label}

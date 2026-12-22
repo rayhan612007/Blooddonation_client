@@ -141,8 +141,8 @@ function NavbarInner() {
       </div>
 
       {mobileOpen && (
-        <div className="border-t bg-background/95 px-4 py-4 backdrop-blur-xl md:hidden">
-          <div className="flex flex-col space-y-1.5">
+        <div className="border-t bg-background/95 px-4 py-4 shadow-lg backdrop-blur-xl md:hidden">
+          <div className="mx-auto flex max-w-7xl flex-col space-y-1.5">
             {navLinks.map((link) => {
               const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
               return (

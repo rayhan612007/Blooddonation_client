@@ -65,9 +65,9 @@ export function BloodChatbot() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-50">
+    <div className="fixed bottom-4 right-4 z-50 sm:bottom-5 sm:right-5">
       {open ? (
-        <div className="flex h-[520px] w-[350px] sm:w-[390px] flex-col overflow-hidden rounded-2xl border bg-card shadow-2xl">
+        <div className="flex h-[min(520px,calc(100dvh-6rem))] w-[calc(100vw-2rem)] max-w-[390px] flex-col overflow-hidden rounded-2xl border bg-card shadow-2xl">
           <div className="flex items-center justify-between bg-primary px-4 py-3 text-primary-foreground">
             <div className="flex items-center gap-2.5">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15">
@@ -165,10 +165,11 @@ export function BloodChatbot() {
         <Button
           onClick={() => setOpen(true)}
           size="lg"
-          className="h-13 rounded-full px-5 shadow-lg hover:scale-105 transition-transform gap-2"
+          aria-label="Open Donor AI Guide"
+          className="h-12 w-12 rounded-full p-0 shadow-lg transition-transform hover:scale-105 sm:h-12 sm:w-auto sm:gap-2 sm:px-5"
         >
           <MessageCircleHeart className="h-5 w-5" />
-          <span className="font-semibold">Donor AI Guide</span>
+          <span className="hidden font-semibold sm:inline">Donor AI Guide</span>
         </Button>
       )}
     </div>

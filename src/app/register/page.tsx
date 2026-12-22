@@ -166,8 +166,8 @@ export default function RegisterPage() {
 
   return (
     <AuthShell>
-      <Card className="w-full max-w-2xl shadow-lg">
-        <CardHeader className="space-y-1">
+      <Card className="w-full max-w-2xl rounded-3xl border-border/70 p-1 shadow-xl sm:p-2">
+        <CardHeader className="space-y-1 px-5 pt-5 sm:px-6 sm:pt-6">
           <CardTitle className="text-2xl font-bold">Create an account</CardTitle>
           <CardDescription>Join the blood donation network</CardDescription>
         </CardHeader>

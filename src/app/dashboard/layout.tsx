@@ -74,12 +74,15 @@ function SidebarContent({
   const avatar = user.avatar || user.image;
 
   return (
-    <div className="flex h-full flex-col">
-      <div className="border-b px-5 py-5">
+    <div className="flex h-full flex-col bg-background">
+      <div className="border-b px-5 py-5 pr-14">
         <BrandLogo />
       </div>
 
       <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-5">
+        <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground/70">
+          Navigation
+        </p>
         {links.map((item) => {
           const active =
             item.href === '/dashboard' || item.href === '/'
@@ -87,10 +90,10 @@ function SidebarContent({
               : pathname.startsWith(item.href);
           const Icon = item.icon;
           const linkClassName = cn(
-            'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
+            'flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all duration-200',
             active
-              ? 'bg-primary text-primary-foreground'
-              : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+              ? 'bg-primary text-primary-foreground shadow-[0_8px_20px_rgba(225,29,72,0.22)]'
+              : 'text-muted-foreground hover:bg-primary/5 hover:text-foreground'
           );
           const linkContent = (
             <>
@@ -129,22 +132,22 @@ function SidebarContent({
         })}
       </nav>
 
-      <div className="space-y-3 border-t p-4">
-        <div className="flex items-center gap-3 rounded-lg bg-muted/60 p-3">
-          <Avatar className="h-9 w-9 border">
+      <div className="safe-bottom space-y-3 border-t bg-muted/20 p-4">
+        <div className="flex items-center gap-3 rounded-xl border bg-white/80 p-3 shadow-xs">
+          <Avatar className="h-10 w-10 shrink-0 border border-primary/10">
             {avatar ? <AvatarImage src={avatar} alt={user.name} /> : null}
             <AvatarFallback className="bg-primary/10 text-primary text-xs font-semibold">
               {user.name.slice(0, 2).toUpperCase()}
             </AvatarFallback>
           </Avatar>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium">{user.name}</p>
+            <p className="truncate text-sm font-semibold">{user.name}</p>
             <p className="truncate text-xs capitalize text-muted-foreground">{user.role}</p>
           </div>
         </div>
         <Button
           variant="outline"
-          className="w-full justify-start gap-2"
+          className="w-full justify-start gap-2 rounded-xl"
           onClick={handleLogout}
         >
           <LogOut className="h-4 w-4" />
@@ -218,44 +221,56 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     );
   }
 
+  const avatar = user.avatar || user.image;
+
   return (
     <div className="min-h-screen bg-muted/20">
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r bg-background lg:block">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r bg-background/95 backdrop-blur lg:block">
         <SidebarContent />
       </aside>
 
       <div className="lg:pl-64">
-        <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-40 flex h-16 items-center justify-between gap-3 border-b bg-background/85 px-4 backdrop-blur-xl sm:px-6 lg:hidden">
+          <div className="flex min-w-0 items-center gap-3">
+            <Sheet>
+              <SheetTrigger
+                render={
+                  <Button
+                    variant="outline"
+                    size="icon-lg"
+                    className="h-10 w-10 rounded-xl bg-white/80 shadow-xs"
+                    aria-label="Open navigation"
+                  />
+                }
+              >
+                <Menu className="h-5 w-5" />
+              </SheetTrigger>
+              <SheetContent side="left" className="w-[min(19rem,85vw)] p-0">
+                <SheetHeader className="sr-only">
+                  <SheetTitle>Dashboard navigation</SheetTitle>
+                  <SheetDescription>Open dashboard pages and account actions</SheetDescription>
+                </SheetHeader>
+                <SidebarContent closeOnNavigate />
+              </SheetContent>
+            </Sheet>
+            <BrandLogo />
+          </div>
+          <Avatar className="h-9 w-9 shrink-0 border border-primary/10">
+            {avatar ? <AvatarImage src={avatar} alt={user.name} /> : null}
+            <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">
+              {user.name.slice(0, 2).toUpperCase()}
+            </AvatarFallback>
+          </Avatar>
+        </header>
+
+        <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-24 sm:px-6 sm:pt-8 lg:px-8 lg:pb-8">
           {isSessionDegraded && (
-            <div className="mb-6 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+            <div className="mb-6 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800">
               {authError}
             </div>
           )}
           {children}
         </div>
-      </div>
-
-      <div className="fixed bottom-5 right-5 z-50 lg:hidden">
-        <Sheet>
-          <SheetTrigger
-            render={
-              <Button
-                size="lg"
-                className="h-12 w-12 rounded-full p-0 shadow-lg"
-                aria-label="Open navigation"
-              />
-            }
-          >
-            <Menu className="h-5 w-5" />
-          </SheetTrigger>
-          <SheetContent side="left" className="w-72 p-0">
-            <SheetHeader className="sr-only">
-              <SheetTitle>Dashboard navigation</SheetTitle>
-              <SheetDescription>Open dashboard pages and account actions</SheetDescription>
-            </SheetHeader>
-            <SidebarContent closeOnNavigate />
-          </SheetContent>
-        </Sheet>
       </div>
     </div>
   );

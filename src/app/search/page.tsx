@@ -268,7 +268,7 @@ export default function SearchDonorsPage() {
           </Card>
 
           {!hasSearched ? (
-            <Card className="rounded-3xl border-dashed border-primary/20 bg-white/60 p-12 text-center shadow-sm">
+            <Card className="rounded-3xl border-dashed border-primary/20 bg-white/60 p-8 text-center shadow-sm sm:p-12">
               <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
                 <Search className="h-6 w-6" />
               </div>
@@ -319,23 +319,23 @@ export default function SearchDonorsPage() {
                           className="group flex h-full flex-col justify-between rounded-3xl border-border/70 bg-white/85 shadow-[0_8px_30px_rgba(15,23,42,0.05)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(15,23,42,0.10)]"
                         >
                           <CardHeader className="flex flex-row items-center justify-between gap-3 pb-3">
-                            <div className="flex items-center gap-3">
-                              <Avatar className="h-12 w-12 ring-2 ring-primary/10">
-                                {avatarUrl ? <AvatarImage src={avatarUrl} alt={donor.name} /> : null}
-                                <AvatarFallback className="bg-primary/10 text-primary font-semibold">
-                                  {donor.name.slice(0, 2).toUpperCase()}
-                                </AvatarFallback>
-                              </Avatar>
-                              <div>
-                                <CardTitle className="text-base font-bold tracking-tight">
-                                  {donor.name}
-                                </CardTitle>
-                                <p className="text-xs capitalize text-muted-foreground">
-                                  {donor.role}
-                                </p>
-                              </div>
-                            </div>
-                            <Badge className="gap-1 rounded-full bg-primary px-2.5 py-1 text-primary-foreground shadow-sm">
+              <div className="flex min-w-0 items-center gap-3">
+                <Avatar className="h-12 w-12 shrink-0 ring-2 ring-primary/10">
+                  {avatarUrl ? <AvatarImage src={avatarUrl} alt={donor.name} /> : null}
+                  <AvatarFallback className="bg-primary/10 text-primary font-semibold">
+                    {donor.name.slice(0, 2).toUpperCase()}
+                  </AvatarFallback>
+                </Avatar>
+                <div className="min-w-0">
+                  <CardTitle className="truncate text-base font-bold tracking-tight">
+                    {donor.name}
+                  </CardTitle>
+                  <p className="text-xs capitalize text-muted-foreground">
+                    {donor.role}
+                  </p>
+                </div>
+              </div>
+              <Badge className="shrink-0 gap-1 rounded-full bg-primary px-2.5 py-1 text-primary-foreground shadow-sm">
                               <Droplet className="h-3 w-3" />
                               {donor.bloodGroup || 'N/A'}
                             </Badge>

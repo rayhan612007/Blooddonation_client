@@ -130,21 +130,24 @@ function EditDonationRequestContent() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="mx-auto w-full max-w-3xl space-y-6">
       <Button variant="ghost" onClick={() => router.back()} className="gap-2 pl-0">
         <ArrowLeft className="h-4 w-4" />
         Back
       </Button>
 
-      <Card className="shadow-sm">
-        <CardHeader>
-          <CardTitle className="text-2xl font-bold">Edit Donation Request</CardTitle>
+      <Card className="surface-card overflow-hidden">
+        <CardHeader className="border-b bg-gradient-to-r from-rose-50/70 to-white p-5 sm:p-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+            Donation request
+          </p>
+          <CardTitle className="text-2xl font-bold tracking-tight">Edit Donation Request</CardTitle>
           <CardDescription>
             Update recipient, hospital, or schedule information.
           </CardDescription>
         </CardHeader>
-        <CardContent>
-          <form onSubmit={handleUpdate} className="space-y-4">
+        <CardContent className="p-5 sm:p-6">
+          <form onSubmit={handleUpdate} className="space-y-5">
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label htmlFor="recipientName">Recipient Name</Label>
@@ -271,7 +274,11 @@ function EditDonationRequestContent() {
               />
             </div>
 
-            <Button type="submit" disabled={saving} className="w-full gap-2">
+            <Button
+              type="submit"
+              disabled={saving}
+              className="h-11 w-full gap-2 rounded-full sm:w-auto sm:px-8"
+            >
               {saving ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (

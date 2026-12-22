@@ -85,8 +85,8 @@ export default function HomePage() {
           <div className="absolute inset-0 bg-[radial-gradient(900px_500px_at_15%_10%,rgba(244,63,94,0.16),transparent_60%),radial-gradient(700px_420px_at_85%_15%,rgba(14,165,233,0.10),transparent_60%),linear-gradient(180deg,rgba(255,241,242,0.9),rgba(255,255,255,1)_45%,rgba(248,250,252,1))]" />
           <div className="absolute -left-24 top-24 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
           <div className="absolute right-0 top-0 h-80 w-80 rounded-full bg-sky-200/30 blur-3xl" />
-          <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-            <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+            <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
               <div data-aos="fade-up" className="space-y-7">
                 <span className="section-kicker w-fit">
                   <Activity className="h-3.5 w-3.5" />
@@ -102,12 +102,12 @@ export default function HomePage() {
                     fast, trusted way to find help when blood is needed most.
                   </p>
                 </div>
-                <div className="flex flex-wrap items-center gap-3 pt-1">
+                <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
                   <Link
                     href="/register"
                     className={buttonVariants({
                       size: 'lg',
-                      className: 'h-12 gap-2 rounded-full px-7 shadow-[0_14px_30px_rgba(225,29,72,0.24)]',
+                      className: 'h-12 w-full gap-2 rounded-full px-7 shadow-[0_14px_30px_rgba(225,29,72,0.24)] sm:w-auto',
                     })}
                   >
                     <UserPlus className="h-4 w-4" />
@@ -118,19 +118,19 @@ export default function HomePage() {
                     className={buttonVariants({
                       size: 'lg',
                       variant: 'outline',
-                      className: 'h-12 gap-2 rounded-full bg-white/70 px-7 backdrop-blur hover:bg-white',
+                      className: 'h-12 w-full gap-2 rounded-full bg-white/70 px-7 backdrop-blur hover:bg-white sm:w-auto',
                     })}
                   >
                     <Search className="h-4 w-4" />
                     Search Donors
                   </Link>
                 </div>
-                <div className="grid gap-4 pt-4 sm:grid-cols-3">
+                <div className="grid grid-cols-3 gap-2.5 pt-4 sm:gap-4">
                   {STATS.map((stat) => (
-                    <div key={stat.label} data-aos="fade-up" data-aos-delay="150" className="rounded-2xl border bg-white/70 p-4 shadow-sm backdrop-blur">
-                      <p className="text-2xl font-extrabold tracking-tight text-foreground">{stat.value}</p>
-                      <p className="mt-1 text-sm font-semibold text-foreground">{stat.label}</p>
-                      <p className="mt-1 text-xs text-muted-foreground">{stat.note}</p>
+                    <div key={stat.label} data-aos="fade-up" data-aos-delay="150" className="rounded-2xl border bg-white/70 p-3 shadow-sm backdrop-blur sm:p-4">
+                      <p className="text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">{stat.value}</p>
+                      <p className="mt-1 text-xs font-semibold text-foreground sm:text-sm">{stat.label}</p>
+                      <p className="mt-1 hidden text-xs text-muted-foreground sm:block">{stat.note}</p>
                     </div>
                   ))}
                 </div>
@@ -185,7 +185,7 @@ export default function HomePage() {
                         <p className="text-sm text-slate-300">Need blood urgently?</p>
                         <p className="mt-1 text-lg font-semibold">Browse active pending requests now</p>
                       </div>
-                      <Link href="/donation-requests" className={buttonVariants({ variant: 'secondary', className: 'shrink-0 gap-1.5 rounded-full' })}>
+                      <Link href="/donation-requests" className={buttonVariants({ variant: 'secondary', className: 'w-full shrink-0 gap-1.5 rounded-full sm:w-auto' })}>
                         View Requests <ArrowRight className="h-4 w-4" />
                       </Link>
                     </div>
@@ -321,7 +321,7 @@ export default function HomePage() {
                         required
                       />
                     </div>
-                    <Button type="submit" className="h-11 gap-2 rounded-full px-6">
+                    <Button type="submit" className="h-11 w-full gap-2 rounded-full px-6 sm:w-auto">
                       <Send className="h-4 w-4" />
                       Send Message
                     </Button>
