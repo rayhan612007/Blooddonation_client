@@ -21,6 +21,9 @@ export const metadata: Metadata = {
   title: 'RoktoSetu | Bangladesh Blood Donation Network',
   description:
     'Connect verified blood donors with patients in need across all 64 districts of Bangladesh.',
+  icons: {
+    icon: '/icon.svg',
+  },
 };
 
 export default function RootLayout({
