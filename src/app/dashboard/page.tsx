@@ -169,25 +169,7 @@ export default function DashboardHomePage() {
                   </div>
                 </CardContent>
               </Card>
-            ) : (
-              <Card className="min-w-0 shadow-xs">
-                <CardContent className="flex min-h-56 flex-col items-center justify-center gap-3 px-5 text-center">
-                  <p className="font-medium">There is no donation request yet.</p>
-                  <p className="max-w-md text-sm text-muted-foreground">
-                    Your requests will appear here after you create one.
-                  </p>
-                  {user.status === 'active' && (
-                    <Link
-                      href="/dashboard/create-donation-request"
-                      className={buttonVariants({ variant: 'outline', className: 'mt-1 gap-2' })}
-                    >
-                      <PlusCircle className="h-4 w-4" />
-                      Create new request
-                    </Link>
-                  )}
-                </CardContent>
-              </Card>
-            )}
+            ) : null}
           </div>
 
           <Card className="h-fit shadow-xs">
