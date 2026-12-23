@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -152,7 +152,7 @@ export function FundingContent({ dashboard = false }: { dashboard?: boolean }) {
 
   const formatDate = (value: string) => {
     const date = new Date(value);
-    return Number.isNaN(date.getTime()) ? '—' : date.toISOString().slice(0, 10);
+    return Number.isNaN(date.getTime()) ? 'â€”' : date.toISOString().slice(0, 10);
   };
 
   const handleCheckout = async (e: React.FormEvent) => {
@@ -264,7 +264,7 @@ export function FundingContent({ dashboard = false }: { dashboard?: boolean }) {
               </p>
               <p className="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">
                 {loadError
-                  ? '—'
+                  ? 'â€”'
                   : data
                     ? formatCurrency(data.totalFunding)
                     : loading
@@ -274,7 +274,7 @@ export function FundingContent({ dashboard = false }: { dashboard?: boolean }) {
             </div>
           </div>
           <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-200 backdrop-blur">
-            Raised by people like you <span aria-hidden="true" className="text-rose-300">♥</span>
+            Raised by people like you <span aria-hidden="true" className="text-rose-300">â™¥</span>
             <p className="mt-1 text-xs text-slate-400">Secure payments powered by Stripe</p>
           </div>
         </CardContent>
@@ -295,7 +295,7 @@ export function FundingContent({ dashboard = false }: { dashboard?: boolean }) {
           </p>
         </div>
 
-        <Card className="overflow-hidden rounded-3xl border-border/70 bg-white/80 shadow-[0_10px_35px_rgba(15,23,42,0.05)] backdrop-blur">
+        <Card className="overflow-hidden rounded-3xl border-border/70 bg-card/80 shadow-[0_10px_35px_rgba(15,23,42,0.05)] backdrop-blur">
           <CardContent className="p-0">
             {loading ? (
               <div className="flex min-h-56 items-center justify-center">
@@ -324,7 +324,7 @@ export function FundingContent({ dashboard = false }: { dashboard?: boolean }) {
                   {data.fundings.map((item) => (
                     <div
                       key={item.id}
-                      className="flex items-center gap-3 rounded-2xl border bg-white/80 p-3.5 shadow-xs"
+                      className="flex items-center gap-3 rounded-2xl border bg-card/80 p-3.5 shadow-xs"
                     >
                       <Avatar className="h-10 w-10 shrink-0 border border-primary/10 bg-primary/5">
                         <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">
@@ -479,3 +479,4 @@ export function FundingContent({ dashboard = false }: { dashboard?: boolean }) {
     </div>
   );
 }
+

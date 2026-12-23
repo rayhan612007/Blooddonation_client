@@ -133,7 +133,7 @@ function SidebarContent({
       </nav>
 
       <div className="safe-bottom space-y-3 border-t bg-muted/20 p-4">
-        <div className="flex items-center gap-3 rounded-xl border bg-white/80 p-3 shadow-xs">
+        <div className="flex items-center gap-3 rounded-xl border bg-card/80 p-3 shadow-xs">
           <Avatar className="h-10 w-10 shrink-0 border border-primary/10">
             {avatar ? <AvatarImage src={avatar} alt={user.name} /> : null}
             <AvatarFallback className="bg-primary/10 text-primary text-xs font-semibold">
@@ -238,7 +238,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                   <Button
                     variant="outline"
                     size="icon-lg"
-                    className="h-10 w-10 rounded-xl bg-white/80 shadow-xs"
+                    className="h-10 w-10 rounded-xl bg-card/80 shadow-xs"
                     aria-label="Open navigation"
                   />
                 }
@@ -265,7 +265,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
         <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-24 sm:px-6 sm:pt-8 lg:px-8 lg:pb-8">
           {isSessionDegraded && (
-            <div className="mb-6 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+            <div className="mb-6 rounded-xl border border-amber-300/60 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 dark:border-amber-700/50 dark:text-amber-200">
               {authError}
             </div>
           )}

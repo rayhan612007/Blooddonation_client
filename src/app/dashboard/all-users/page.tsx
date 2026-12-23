@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useEffect, useState } from 'react';
 import {
@@ -278,7 +278,7 @@ function AllUsersContent() {
                 {data.users.map((u) => {
                   const avatarUrl = u.avatar || u.image;
                   return (
-                    <div key={u.id} className="flex items-center gap-3 rounded-2xl border bg-white/80 p-4 shadow-xs">
+                    <div key={u.id} className="flex items-center gap-3 rounded-2xl border bg-card/80 p-4 shadow-xs">
                       <Avatar className="h-11 w-11 shrink-0 border border-primary/10">
                         {avatarUrl ? <AvatarImage src={avatarUrl} alt={u.name} /> : null}
                         <AvatarFallback className="bg-primary/10 text-primary text-xs font-semibold">
@@ -296,8 +296,8 @@ function AllUsersContent() {
                             variant="outline"
                             className={`rounded-full capitalize ${
                               u.status === 'active'
-                                ? 'border-emerald-200 bg-emerald-100 text-emerald-800'
-                                : 'border-rose-200 bg-rose-100 text-rose-800'
+                                ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                                : 'border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300'
                             }`}
                           >
                             {u.status}
@@ -347,8 +347,8 @@ function AllUsersContent() {
                               variant="outline"
                               className={`capitalize ${
                                 u.status === 'active'
-                                  ? 'border-emerald-200 bg-emerald-100 text-emerald-800'
-                                  : 'border-rose-200 bg-rose-100 text-rose-800'
+                                  ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                                  : 'border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300'
                               }`}
                             >
                               {u.status}
@@ -406,3 +406,4 @@ export default function AllUsersPage() {
     </PrivateRoute>
   );
 }
+

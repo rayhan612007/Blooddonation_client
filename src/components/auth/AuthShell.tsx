@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import Image from 'next/image';
@@ -15,7 +15,7 @@ const HIGHLIGHTS = [
 
 export function AuthShell({ children }: { children: React.ReactNode }) {
   return (
-    <main className="min-h-screen bg-[linear-gradient(180deg,#fff7f8_0%,#ffffff_35%,#f8fafc_100%)]">
+    <main className="min-h-screen bg-[linear-gradient(180deg,color-mix(in_oklab,var(--primary)_6%,var(--background))_0%,var(--background)_35%,color-mix(in_oklab,var(--muted)_60%,var(--background))_100%)]">
       <div className="mx-auto flex min-h-screen w-full max-w-[1600px] flex-col lg:flex-row">
         <aside className="relative min-h-[220px] w-full overflow-hidden bg-slate-950 sm:min-h-[280px] lg:min-h-screen lg:w-[46%]">
           <Image
@@ -36,7 +36,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
               className={buttonVariants({
                 variant: 'secondary',
                 size: 'sm',
-                className: 'w-fit gap-2 rounded-full bg-white/90 text-foreground shadow-sm hover:bg-white',
+                className: 'w-fit gap-2 rounded-full bg-background/90 text-foreground shadow-sm hover:bg-background',
               })}
             >
               <ArrowLeft className="h-4 w-4" />
@@ -79,7 +79,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
             </div>
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 rounded-full border bg-white/70 px-3 py-1.5 text-sm font-medium text-muted-foreground shadow-sm transition hover:text-primary"
+              className="inline-flex items-center gap-1.5 rounded-full border bg-card/70 px-3 py-1.5 text-sm font-medium text-muted-foreground shadow-sm transition hover:text-primary"
             >
               <Home className="h-4 w-4" />
               Home
@@ -94,3 +94,4 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
     </main>
   );
 }
+

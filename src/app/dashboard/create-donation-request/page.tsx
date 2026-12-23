@@ -105,7 +105,7 @@ export default function CreateDonationRequestPage() {
       )}
 
       <Card className="surface-card overflow-hidden">
-        <CardHeader className="border-b bg-gradient-to-r from-rose-50/70 to-white p-5 sm:p-6">
+        <CardHeader className="border-b bg-gradient-to-r from-primary/10 to-card p-5 sm:p-6">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
             Donation request
           </p>

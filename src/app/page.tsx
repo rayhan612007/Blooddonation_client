@@ -6,8 +6,10 @@ import Link from 'next/link';
 import {
   Activity,
   ArrowRight,
+  CheckCircle2,
   Clock,
   Droplets,
+  HandHeart,
   HeartHandshake,
   HeartPulse,
   MapPin,
@@ -64,6 +66,27 @@ const DONATION_FACTS = [
   { icon: Clock, title: 'A few minutes to give', text: 'A whole blood donation usually takes around 8-10 minutes, plus a short rest.' },
   { icon: HeartPulse, title: 'One gift, many lives', text: 'A single donation can help patients in surgery, accidents, childbirth, and cancer care.' },
   { icon: ShieldCheck, title: 'Safe and guided', text: 'Healthy adults can donate periodically with proper screening and recovery time.' },
+];
+
+const IMPACT_STEPS = [
+  {
+    icon: UserPlus,
+    step: '01',
+    title: 'Join the network',
+    text: 'Create a donor profile with your blood group and location so help can find you fast.',
+  },
+  {
+    icon: Search,
+    step: '02',
+    title: 'Match in real time',
+    text: 'Patients and volunteers search by district and upazila to reach the right donor nearby.',
+  },
+  {
+    icon: HandHeart,
+    step: '03',
+    title: 'Save a life together',
+    text: 'Confirm donation, track request status, and turn urgent moments into hopeful outcomes.',
+  },
 ];
 
 export default function HomePage() {
@@ -287,6 +310,73 @@ export default function HomePage() {
                     </div>
                   );
                 })}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="relative overflow-hidden py-18 sm:py-24">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(700px_320px_at_50%_0%,color-mix(in_oklab,var(--primary)_10%,transparent),transparent_65%)]" />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
+              <div data-aos="fade-up" className="max-w-2xl">
+                <span className="section-kicker mb-4">
+                  <HandHeart className="h-3.5 w-3.5" />
+                  How RoktoSetu Works
+                </span>
+                <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+                  Simple steps. Real human impact.
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+                  Built to remove friction in emergencies—so the right donor and the right patient can connect with confidence.
+                </p>
+              </div>
+              <div data-aos="fade-up" data-aos-delay="80" className="grid grid-cols-3 gap-3">
+                {[
+                  { value: '3', label: 'Simple steps' },
+                  { value: '1', label: 'Shared mission' },
+                  { value: '∞', label: 'Lives touched' },
+                ].map((item) => (
+                  <div key={item.label} className="rounded-2xl border border-border/70 bg-card/70 p-4 text-center shadow-sm backdrop-blur">
+                    <p className="text-2xl font-extrabold tracking-tight text-primary">{item.value}</p>
+                    <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{item.label}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-10 grid gap-5 lg:grid-cols-3">
+              {IMPACT_STEPS.map((item, index) => {
+                const Icon = item.icon;
+                return (
+                  <div key={item.title} data-aos="fade-up" data-aos-delay={String(index * 90)} className="relative">
+                    <Card className="group h-full overflow-hidden rounded-3xl border-border/70 bg-card/85 shadow-[0_10px_35px_rgba(15,23,42,0.06)] backdrop-blur transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_45px_rgba(15,23,42,0.10)]">
+                      <div className="absolute right-4 top-4 text-4xl font-black tracking-tight text-primary/10">{item.step}</div>
+                      <CardContent className="p-6 sm:p-7">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/10">
+                          <Icon className="h-5 w-5" />
+                        </div>
+                        <p className="mt-5 text-xl font-semibold tracking-tight text-foreground">{item.title}</p>
+                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+                        <div className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-primary">
+                          <CheckCircle2 className="h-3.5 w-3.5" />
+                          Built for urgent, real-world use
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div data-aos="fade-up" className="mt-10 flex flex-col items-start justify-between gap-4 rounded-3xl border border-primary/15 bg-gradient-to-r from-primary/10 via-background to-background p-6 sm:flex-row sm:items-center sm:p-7">
+              <div>
+                <p className="text-lg font-semibold tracking-tight text-foreground">Ready to be someone&apos;s hero today?</p>
+                <p className="mt-1 text-sm text-muted-foreground">Join as a donor or find a match in minutes.</p>
+              </div>
+              <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+                <Link href="/register" className={buttonVariants({ className: 'w-full rounded-full px-6 sm:w-auto' })}>Become a Donor</Link>
+                <Link href="/search" className={buttonVariants({ variant: 'outline', className: 'w-full rounded-full px-6 sm:w-auto' })}>Find Donors</Link>
               </div>
             </div>
           </div>

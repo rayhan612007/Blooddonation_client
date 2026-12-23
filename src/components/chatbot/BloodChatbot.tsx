@@ -70,7 +70,7 @@ export function BloodChatbot() {
         <div className="flex h-[min(520px,calc(100dvh-6rem))] w-[calc(100vw-2rem)] max-w-[390px] flex-col overflow-hidden rounded-2xl border bg-card shadow-2xl">
           <div className="flex items-center justify-between bg-primary px-4 py-3 text-primary-foreground">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-card/15">
                 <Bot className="h-4 w-4" />
               </div>
               <div>
@@ -81,7 +81,7 @@ export function BloodChatbot() {
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="rounded-md p-1 hover:bg-white/15"
+              className="rounded-md p-1 hover:bg-card/15"
               aria-label="Close chatbot"
             >
               <X className="h-4 w-4" />
@@ -89,8 +89,8 @@ export function BloodChatbot() {
           </div>
 
           {/* Pinned medical disclaimer */}
-          <div className="flex items-center gap-2 border-b bg-amber-50 px-3 py-2 text-[11px] font-medium text-amber-900">
-            <AlertCircle className="h-3.5 w-3.5 shrink-0 text-amber-700" />
+          <div className="flex items-center gap-2 border-b bg-amber-500/10 px-3 py-2 text-[11px] font-medium text-amber-800 dark:text-amber-200">
+            <AlertCircle className="h-3.5 w-3.5 shrink-0 text-amber-700 dark:text-amber-300" />
             <span>Consult a healthcare professional for personal medical advice.</span>
           </div>
 

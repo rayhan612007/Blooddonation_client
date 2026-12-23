@@ -96,7 +96,7 @@ export default function PublicDonationRequestsPage() {
                       setPage(1);
                     }}
                   >
-                    <SelectTrigger className="h-10 rounded-xl bg-white/80">
+                    <SelectTrigger className="h-10 rounded-xl bg-card/80">
                       <SelectValue placeholder="Blood Group" />
                     </SelectTrigger>
                     <SelectContent>
@@ -137,7 +137,7 @@ export default function PublicDonationRequestsPage() {
               <Loader2 className="h-8 w-8 animate-spin text-primary" />
             </div>
           ) : requests.length === 0 ? (
-            <Card className="rounded-3xl border-dashed border-primary/20 bg-white/70 p-8 text-center shadow-sm sm:p-14">
+            <Card className="rounded-3xl border-dashed border-primary/20 bg-card/70 p-8 text-center shadow-sm sm:p-14">
               <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
                 <Droplet className="h-6 w-6" />
               </div>
@@ -154,7 +154,7 @@ export default function PublicDonationRequestsPage() {
                 {requests.map((req) => (
                   <Card
                     key={req.id}
-                    className="group flex h-full flex-col justify-between rounded-3xl border-border/70 bg-white/85 shadow-[0_8px_30px_rgba(15,23,42,0.05)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(15,23,42,0.10)]"
+                    className="group flex h-full flex-col justify-between rounded-3xl border-border/70 bg-card/85 shadow-[0_8px_30px_rgba(15,23,42,0.05)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(15,23,42,0.10)]"
                   >
                     <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0 pb-4">
                       <div>

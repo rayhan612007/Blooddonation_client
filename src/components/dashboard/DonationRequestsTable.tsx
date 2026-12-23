@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import Link from 'next/link';
@@ -43,10 +43,10 @@ interface DonationRequestsTableProps {
 }
 
 const STATUS_BADGE_MAP: Record<DonationStatus, string> = {
-  pending: 'bg-amber-100 text-amber-800 border-amber-200',
-  inprogress: 'bg-blue-100 text-blue-800 border-blue-200',
-  done: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-  canceled: 'bg-rose-100 text-rose-800 border-rose-200',
+  pending: 'bg-amber-500/10 text-amber-700 border-amber-500/25 dark:text-amber-300',
+  inprogress: 'bg-sky-500/10 text-sky-700 border-sky-500/25 dark:text-sky-300',
+  done: 'bg-emerald-500/10 text-emerald-700 border-emerald-500/25 dark:text-emerald-300',
+  canceled: 'bg-rose-500/10 text-rose-700 border-rose-500/25 dark:text-rose-300',
 };
 
 const STATUS_LABEL_MAP: Record<DonationStatus, string> = {
@@ -175,7 +175,7 @@ export function DonationRequestsTable({
                   <Button
                     size="xs"
                     variant="ghost"
-                    className="font-normal text-emerald-700 hover:bg-emerald-50 hover:text-emerald-800"
+                    className="font-normal text-emerald-700 hover:bg-emerald-500/10 hover:text-emerald-800 dark:text-emerald-300 dark:hover:text-emerald-200"
                     onClick={() => handleStatusChange(req.id, 'done')}
                   >
                     Done
@@ -202,7 +202,7 @@ export function DonationRequestsTable({
                   <Button
                     size="sm"
                     variant="outline"
-                    className="h-8 gap-1 border-emerald-300 text-emerald-700 hover:bg-emerald-50"
+                    className="h-8 gap-1 border-emerald-300/70 text-emerald-700 hover:bg-emerald-500/10 dark:border-emerald-700/60 dark:text-emerald-300"
                     onClick={() => handleStatusChange(req.id, 'done')}
                   >
                     <CheckCircle2 className="h-3.5 w-3.5" />
@@ -211,7 +211,7 @@ export function DonationRequestsTable({
                   <Button
                     size="sm"
                     variant="outline"
-                    className="h-8 gap-1 border-rose-300 text-rose-700 hover:bg-rose-50"
+                    className="h-8 gap-1 border-rose-300/70 text-rose-700 hover:bg-rose-500/10 dark:border-rose-700/60 dark:text-rose-300"
                     onClick={() => handleStatusChange(req.id, 'canceled')}
                   >
                     <XCircle className="h-3.5 w-3.5" />
@@ -265,7 +265,7 @@ export function DonationRequestsTable({
 
       <div className="space-y-3 md:hidden">
         {requests.map((req) => (
-          <div key={req.id} className="rounded-2xl border bg-white/80 p-4 shadow-xs">
+          <div key={req.id} className="rounded-2xl border bg-card/80 p-4 shadow-xs">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="truncate font-semibold">{req.recipientName}</p>
@@ -396,7 +396,7 @@ export function DonationRequestsTable({
                           <p className="text-muted-foreground">{req.donorInfo.email}</p>
                         </div>
                       ) : (
-                        <span className="text-muted-foreground">—</span>
+                        <span className="text-muted-foreground">â€”</span>
                       )}
                     </TableCell>
                   </>
@@ -434,3 +434,4 @@ export function DonationRequestsTable({
     </>
   );
 }
+

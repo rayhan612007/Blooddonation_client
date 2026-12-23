@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -257,7 +257,7 @@ export default function DashboardHomePage() {
       ) : adminStats ? (
         <>
           <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            <Card className="rounded-3xl border-border/70 bg-white/85 shadow-[0_8px_30px_rgba(15,23,42,0.05)]">
+            <Card className="rounded-3xl border-border/70 bg-card/85 shadow-[0_8px_30px_rgba(15,23,42,0.05)]">
               <CardHeader className="flex flex-row items-start justify-between pb-2">
                 <div>
                   <CardDescription className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Total Users</CardDescription>
@@ -275,13 +275,13 @@ export default function DashboardHomePage() {
               </CardContent>
             </Card>
 
-            <Card className="rounded-3xl border-border/70 bg-white/85 shadow-[0_8px_30px_rgba(15,23,42,0.05)]">
+            <Card className="rounded-3xl border-border/70 bg-card/85 shadow-[0_8px_30px_rgba(15,23,42,0.05)]">
               <CardHeader className="flex flex-row items-start justify-between pb-2">
                 <div>
                   <CardDescription className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Total Funding</CardDescription>
                   <CardTitle className="mt-2 text-base font-medium text-muted-foreground">Community contributions</CardTitle>
                 </div>
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700 ring-1 ring-emerald-200">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-700 ring-1 ring-emerald-500/20 dark:text-emerald-300">
                   <DollarSign className="h-5 w-5" />
                 </div>
               </CardHeader>
@@ -293,13 +293,13 @@ export default function DashboardHomePage() {
               </CardContent>
             </Card>
 
-            <Card className="rounded-3xl border-border/70 bg-white/85 shadow-[0_8px_30px_rgba(15,23,42,0.05)] sm:col-span-2 xl:col-span-1">
+            <Card className="rounded-3xl border-border/70 bg-card/85 shadow-[0_8px_30px_rgba(15,23,42,0.05)] sm:col-span-2 xl:col-span-1">
               <CardHeader className="flex flex-row items-start justify-between pb-2">
                 <div>
                   <CardDescription className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Total Requests</CardDescription>
                   <CardTitle className="mt-2 text-base font-medium text-muted-foreground">Blood donation requests</CardTitle>
                 </div>
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-rose-100 text-primary ring-1 ring-rose-200">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/20">
                   <Droplets className="h-5 w-5" />
                 </div>
               </CardHeader>
@@ -313,7 +313,7 @@ export default function DashboardHomePage() {
           </div>
 
           <div className="grid gap-6 xl:grid-cols-3">
-            <Card className="rounded-3xl border-border/70 bg-white/85 shadow-[0_8px_30px_rgba(15,23,42,0.05)] xl:col-span-2">
+            <Card className="rounded-3xl border-border/70 bg-card/85 shadow-[0_8px_30px_rgba(15,23,42,0.05)] xl:col-span-2">
               <CardHeader>
                 <CardTitle className="text-lg tracking-tight">Donation request trends</CardTitle>
                 <CardDescription>
@@ -339,7 +339,7 @@ export default function DashboardHomePage() {
                           <BarChart data={adminStats.charts[period]}>
                             <CartesianGrid
                               strokeDasharray="3 3"
-                              stroke="#e2e8f0"
+                              stroke="var(--border)"
                               vertical={false}
                             />
                             <XAxis
@@ -365,7 +365,7 @@ export default function DashboardHomePage() {
               </CardContent>
             </Card>
 
-            <Card className="rounded-3xl border-border/70 bg-white/85 shadow-[0_8px_30px_rgba(15,23,42,0.05)]">
+            <Card className="rounded-3xl border-border/70 bg-card/85 shadow-[0_8px_30px_rgba(15,23,42,0.05)]">
               <CardHeader>
                 <CardTitle className="text-lg tracking-tight">Status overview</CardTitle>
                 <CardDescription>Current request pipeline</CardDescription>
@@ -405,7 +405,7 @@ export default function DashboardHomePage() {
             </Card>
           </div>
 
-          <Card className="rounded-3xl border-border/70 bg-white/85 shadow-[0_8px_30px_rgba(15,23,42,0.05)]">
+          <Card className="rounded-3xl border-border/70 bg-card/85 shadow-[0_8px_30px_rgba(15,23,42,0.05)]">
             <CardHeader className="flex flex-row items-center justify-between gap-4">
               <div>
                 <CardTitle className="text-lg tracking-tight">Quick management</CardTitle>
@@ -452,3 +452,4 @@ export default function DashboardHomePage() {
     </div>
   );
 }
+
