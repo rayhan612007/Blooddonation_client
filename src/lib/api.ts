@@ -1,4 +1,5 @@
 import type { AuthUser } from '@/types/auth';
+import { authClient } from '@/app/lib/auth-client';
 
 export const API_BASE_URL = (
   process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api'
@@ -6,6 +7,16 @@ export const API_BASE_URL = (
 
 export const JWT_STORAGE_KEY = 'bd_blood_jwt';
 export const USER_STORAGE_KEY = 'bd_blood_user';
+
+let apiToken: string | null = null;
+let legacyTokenCleared = false;
+
+function clearLegacyToken(): void {
+  if (typeof window !== 'undefined' && !legacyTokenCleared) {
+    localStorage.removeItem(JWT_STORAGE_KEY);
+    legacyTokenCleared = true;
+  }
+}
 
 export class ApiError extends Error {
   status: number;
@@ -27,13 +38,14 @@ export function getApiErrorMessage(error: unknown, fallback = 'Request failed'):
 
 export function getStoredToken(): string | null {
   if (typeof window === 'undefined') return null;
-  return localStorage.getItem(JWT_STORAGE_KEY);
+  clearLegacyToken();
+  return apiToken;
 }
 
 export function setStoredToken(token: string | null) {
   if (typeof window === 'undefined') return;
-  if (token) localStorage.setItem(JWT_STORAGE_KEY, token);
-  else localStorage.removeItem(JWT_STORAGE_KEY);
+  clearLegacyToken();
+  apiToken = token;
 }
 
 export function getStoredUser(): AuthUser | null {
@@ -87,11 +99,36 @@ export async function apiRequest<T>(
     requestHeaders.Authorization = `Bearer ${resolvedToken.replace(/^Bearer\s+/i, '')}`;
   }
 
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-    ...rest,
-    headers: requestHeaders,
-    credentials: 'include',
-  });
+  const sendRequest = (tokenToUse: string | null) => {
+    const headersWithAuth = { ...requestHeaders };
+    if (tokenToUse) {
+      headersWithAuth.Authorization = `Bearer ${tokenToUse.replace(/^Bearer\s+/i, '')}`;
+    } else {
+      delete headersWithAuth.Authorization;
+    }
+
+    return fetch(`${API_BASE_URL}${endpoint}`, {
+      ...rest,
+      headers: headersWithAuth,
+      credentials: 'include',
+    });
+  };
+
+  let response = await sendRequest(resolvedToken);
+  if (response.status === 401 && !skipAuth) {
+    const tokenResult = await authClient.token();
+    const refreshedToken = tokenResult.data?.token;
+    if (refreshedToken) {
+      setStoredToken(refreshedToken);
+      response = await sendRequest(refreshedToken);
+    } else {
+      setStoredToken(null);
+      throw new ApiError(
+        tokenResult.error?.message || 'Unable to refresh authentication token',
+        response.status
+      );
+    }
+  }
 
   const payload = await response.json().catch(() => ({}));
   if (!response.ok || payload?.success === false) {

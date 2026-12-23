@@ -29,14 +29,16 @@ RoktoSetu is a full-stack blood donation platform built for Bangladesh to connec
 Copy `.env.example` to `.env.local` and set:
 
 - `NEXT_PUBLIC_API_URL` â€” backend base URL, including `/api` (default: `http://localhost:5000/api`)
+- `NEXT_PUBLIC_BETTER_AUTH_URL` â€” Next.js auth server base URL (default: `http://localhost:3000`)
 - `NEXT_PUBLIC_IMGBB_API_KEY` â€” ImgBB API key used for avatar uploads
+- `MONGODB_URI`, `MONGODB_DB_NAME`, `BETTER_AUTH_SECRET`, and `BETTER_AUTH_URL` â€” private values used by the Next.js server-side Better Auth route. Configure the same MongoDB database for Express.
 
-The client origin must also be included in the backend `CLIENT_URLS` allowlist so cookie-backed auth works. `next.config.ts` allows ImgBB-hosted avatar images (`i.ibb.co`, `i.imgbb.com`, `**.imgbb.com`) and configures `@tailwindcss/turbopack`.
+The client origin must also be included in the backend `CLIENT_URLS` allowlist. Keep MongoDB credentials and `BETTER_AUTH_SECRET` out of `NEXT_PUBLIC_*` variables. `next.config.ts` allows ImgBB-hosted avatar images (`i.ibb.co`, `i.imgbb.com`, `**.imgbb.com`) and configures `@tailwindcss/turbopack`.
 
 ## Auth Phase
-- `/register` and `/login` call the backend auth API directly (`/api/auth/register` and `/api/auth/login`) and show inline errors.
+- `/register` and `/login` use Better Auth email/password endpoints served by the Next.js `/api/auth` route.
 - Registration loads district/upazila options from the backend geo endpoints (`/api/geo/districts`, `/api/geo/upazilas`) and uploads avatars to ImgBB with client-side type/size validation.
-- `AuthProvider` (`src/providers/AuthProvider.tsx`) hydrates from `/api/auth/me`, stores the access JWT in `localStorage` (`bd_blood_jwt`), exposes role/status state, and clears invalid sessions.
+- `AuthProvider` (`src/providers/AuthProvider.tsx`) hydrates Better Auth sessions and requests JWT-plugin bearer tokens for Express API calls. Express verifies them through Better Auth's JWKS endpoint; roles/status are read from MongoDB on the server.
 - Dashboard routes are protected by the sidebar-only dashboard layout (`src/app/dashboard/layout.tsx`) and `PrivateRoute` (`src/components/auth/PrivateRoute.tsx`). Unauthenticated users go to `/login?next=<path>` only after hydration.
 - Blocked users see a clear notice and cannot access protected dashboard content or edit profiles.
 - Email verification, password reset, and social login are intentionally out of scope.
