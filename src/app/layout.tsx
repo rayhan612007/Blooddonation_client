@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import 'aos/dist/aos.css';
 import './globals.css';
 import { AuthProvider } from '@/providers/AuthProvider';
+import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from '@/components/ui/sonner';
 import { BloodChatbot } from '@/components/chatbot/BloodChatbot';
 import { AOSInit } from '@/components/AOSInit';
@@ -34,15 +35,18 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        <AuthProvider>
-          <AOSInit />
-          {children}
-          <BloodChatbot />
-          <Toaster richColors position="top-right" />
-        </AuthProvider>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <AuthProvider>
+            <AOSInit />
+            {children}
+            <BloodChatbot />
+            <Toaster richColors position="top-right" />
+          </AuthProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

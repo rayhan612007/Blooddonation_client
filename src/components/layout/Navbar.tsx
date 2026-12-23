@@ -15,6 +15,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { ThemeToggle } from '@/components/theme-toggle';
 import { cn } from '@/lib/utils';
 
 export function BrandLogo({ light = false }: { light?: boolean }) {
@@ -22,7 +23,7 @@ export function BrandLogo({ light = false }: { light?: boolean }) {
     <Link href="/" className="group inline-flex items-center gap-2.5">
       <div className="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-[0_10px_25px_rgba(225,29,72,0.28)] transition-transform duration-300 group-hover:-translate-y-0.5">
         <Droplets className="h-5 w-5" />
-        <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-rose-200 ring-2 ring-white/80" />
+        <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-rose-200 ring-2 ring-background/80" />
       </div>
       <div className="flex flex-col leading-none">
         <span className={cn('text-lg font-bold tracking-tight', light ? 'text-white' : 'text-foreground')}>
@@ -55,11 +56,11 @@ function NavbarInner() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-white/60 bg-background/75 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70">
+    <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70">
       <div className="mx-auto flex h-[4.25rem] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <BrandLogo />
 
-        <nav className="hidden items-center gap-1 rounded-full border bg-white/70 p-1 shadow-sm md:flex">
+        <nav className="hidden items-center gap-1 rounded-full border border-border/70 bg-card/70 p-1 shadow-sm md:flex">
           {navLinks.map((link) => {
             const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
             return (
@@ -80,11 +81,12 @@ function NavbarInner() {
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
+          <ThemeToggle />
           {isLoading ? (
             <div className="h-10 w-28 animate-pulse rounded-full bg-muted" />
           ) : user ? (
             <DropdownMenu>
-              <DropdownMenuTrigger className="flex items-center gap-2.5 rounded-full border bg-white/80 py-1 pl-1 pr-3 text-sm font-medium shadow-sm transition hover:border-primary/30 hover:shadow-md focus:outline-none">
+              <DropdownMenuTrigger className="flex items-center gap-2.5 rounded-full border border-border/70 bg-card/80 py-1 pl-1 pr-3 text-sm font-medium shadow-sm transition hover:border-primary/30 hover:shadow-md focus:outline-none">
                 <Avatar className="h-8 w-8 ring-2 ring-primary/10">
                   <AvatarImage src={user.avatar || user.image} alt={user.name} />
                   <AvatarFallback className="bg-primary/10 text-primary font-semibold">
@@ -130,18 +132,21 @@ function NavbarInner() {
           )}
         </div>
 
-        <button
-          type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border bg-white/80 text-foreground shadow-sm md:hidden"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label="Toggle Menu"
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle className="h-10 w-10" />
+          <button
+            type="button"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border/70 bg-card/80 text-foreground shadow-sm"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label="Toggle Menu"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {mobileOpen && (
-        <div className="border-t bg-background/95 px-4 py-4 shadow-lg backdrop-blur-xl md:hidden">
+        <div className="border-t border-border/60 bg-background/95 px-4 py-4 shadow-lg backdrop-blur-xl md:hidden">
           <div className="mx-auto flex max-w-7xl flex-col space-y-1.5">
             {navLinks.map((link) => {
               const active = pathname === link.href || pathname.startsWith(`${link.href}/`);

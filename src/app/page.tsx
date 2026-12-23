@@ -9,6 +9,7 @@ import {
   Clock,
   Droplets,
   HeartHandshake,
+  HeartPulse,
   MapPin,
   PhoneCall,
   Search,
@@ -59,6 +60,12 @@ const STATS = [
   { value: '24/7', label: 'Coordination', note: 'Built for urgent moments' },
 ];
 
+const DONATION_FACTS = [
+  { icon: Clock, title: 'A few minutes to give', text: 'A whole blood donation usually takes around 8-10 minutes, plus a short rest.' },
+  { icon: HeartPulse, title: 'One gift, many lives', text: 'A single donation can help patients in surgery, accidents, childbirth, and cancer care.' },
+  { icon: ShieldCheck, title: 'Safe and guided', text: 'Healthy adults can donate periodically with proper screening and recovery time.' },
+];
+
 export default function HomePage() {
   const [contactName, setContactName] = useState('');
   const [contactEmail, setContactEmail] = useState('');
@@ -82,9 +89,9 @@ export default function HomePage() {
 
       <main className="flex-1">
         <section className="relative overflow-hidden border-b">
-          <div className="absolute inset-0 bg-[radial-gradient(900px_500px_at_15%_10%,rgba(244,63,94,0.16),transparent_60%),radial-gradient(700px_420px_at_85%_15%,rgba(14,165,233,0.10),transparent_60%),linear-gradient(180deg,rgba(255,241,242,0.9),rgba(255,255,255,1)_45%,rgba(248,250,252,1))]" />
+          <div className="absolute inset-0 bg-[radial-gradient(900px_500px_at_15%_10%,color-mix(in_oklab,var(--primary)_18%,transparent),transparent_60%),radial-gradient(700px_420px_at_85%_15%,rgba(56,189,248,0.12),transparent_60%),linear-gradient(180deg,color-mix(in_oklab,var(--primary)_8%,var(--background)),var(--background)_45%,var(--background))]" />
           <div className="absolute -left-24 top-24 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
-          <div className="absolute right-0 top-0 h-80 w-80 rounded-full bg-sky-200/30 blur-3xl" />
+          <div className="absolute right-0 top-0 h-80 w-80 rounded-full bg-sky-300/20 blur-3xl dark:bg-sky-500/10" />
           <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
             <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
               <div data-aos="fade-up" className="space-y-7">
@@ -118,7 +125,7 @@ export default function HomePage() {
                     className={buttonVariants({
                       size: 'lg',
                       variant: 'outline',
-                      className: 'h-12 w-full gap-2 rounded-full bg-white/70 px-7 backdrop-blur hover:bg-white sm:w-auto',
+                      className: 'h-12 w-full gap-2 rounded-full bg-background/70 px-7 backdrop-blur hover:bg-background sm:w-auto',
                     })}
                   >
                     <Search className="h-4 w-4" />
@@ -127,7 +134,7 @@ export default function HomePage() {
                 </div>
                 <div className="grid grid-cols-3 gap-2.5 pt-4 sm:gap-4">
                   {STATS.map((stat) => (
-                    <div key={stat.label} data-aos="fade-up" data-aos-delay="150" className="rounded-2xl border bg-white/70 p-3 shadow-sm backdrop-blur sm:p-4">
+                    <div key={stat.label} data-aos="fade-up" data-aos-delay="150" className="rounded-2xl border border-border/70 bg-card/70 p-3 shadow-sm backdrop-blur sm:p-4">
                       <p className="text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">{stat.value}</p>
                       <p className="mt-1 text-xs font-semibold text-foreground sm:text-sm">{stat.label}</p>
                       <p className="mt-1 hidden text-xs text-muted-foreground sm:block">{stat.note}</p>
@@ -137,9 +144,9 @@ export default function HomePage() {
               </div>
 
               <div data-aos="zoom-in" data-aos-delay="100" className="relative">
-                <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-primary/15 via-transparent to-sky-200/30 blur-2xl" />
-                <Card className="relative overflow-hidden rounded-[2rem] border-white/70 bg-white/80 shadow-[0_20px_60px_rgba(15,23,42,0.10)] backdrop-blur-xl">
-                  <CardHeader className="space-y-4 border-b bg-gradient-to-r from-rose-50/80 to-white p-6 sm:p-7">
+                <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-primary/15 via-transparent to-sky-300/20 blur-2xl" />
+                <Card className="relative overflow-hidden rounded-[2rem] border-border/70 bg-card/85 shadow-[0_20px_60px_rgba(15,23,42,0.10)] backdrop-blur-xl">
+                  <CardHeader className="space-y-4 border-b bg-gradient-to-r from-primary/10 to-background p-6 sm:p-7">
                     <div className="flex items-center justify-between gap-4">
                       <span className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
                         <Sparkles className="h-3.5 w-3.5" />
@@ -168,7 +175,7 @@ export default function HomePage() {
                       ].map((item) => {
                         const Icon = item.icon;
                         return (
-                          <div key={item.title} className="rounded-2xl border bg-background/70 p-4">
+                          <div key={item.title} className="rounded-2xl border border-border/70 bg-background/60 p-4">
                             <div className="flex items-center gap-3">
                               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
                                 <Icon className="h-4 w-4" />
@@ -180,7 +187,7 @@ export default function HomePage() {
                         );
                       })}
                     </div>
-                    <div className="flex flex-col gap-3 rounded-2xl bg-slate-950 p-5 text-white sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex flex-col gap-3 rounded-2xl bg-slate-950 p-5 text-white ring-1 ring-white/10 sm:flex-row sm:items-center sm:justify-between dark:bg-slate-900/90">
                       <div>
                         <p className="text-sm text-slate-300">Need blood urgently?</p>
                         <p className="mt-1 text-lg font-semibold">Browse active pending requests now</p>
@@ -197,7 +204,7 @@ export default function HomePage() {
         </section>
 
         <section className="relative py-18 sm:py-24">
-          <div className="absolute inset-x-0 top-0 -z-10 h-full bg-[linear-gradient(180deg,rgba(255,255,255,0),rgba(255,241,242,0.55),rgba(255,255,255,0))]" />
+          <div className="absolute inset-x-0 top-0 -z-10 h-full bg-[linear-gradient(180deg,transparent,color-mix(in_oklab,var(--primary)_6%,transparent),transparent)]" />
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div data-aos="fade-up" className="mx-auto mb-14 max-w-2xl text-center">
               <span className="section-kicker mb-4">
@@ -217,7 +224,7 @@ export default function HomePage() {
                 const Icon = feature.icon;
                 return (
                   <div key={feature.title} data-aos="fade-up" data-aos-delay={String(index * 80)} className="flex">
-                    <Card className="group relative flex w-full flex-col overflow-hidden rounded-3xl border-border/70 bg-white/80 shadow-[0_8px_30px_rgba(15,23,42,0.05)] backdrop-blur transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(15,23,42,0.10)]">
+                    <Card className="group relative flex w-full flex-col overflow-hidden rounded-3xl border-border/70 bg-card/85 shadow-[0_8px_30px_rgba(15,23,42,0.05)] backdrop-blur transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(15,23,42,0.10)]">
                       <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary/70 via-rose-300 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                       <CardHeader className="space-y-4 p-6">
                         <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/10">
@@ -240,8 +247,53 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="contact" className="relative overflow-hidden border-t bg-slate-50/70 py-18 sm:py-24">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(500px_260px_at_0%_20%,rgba(244,63,94,0.10),transparent_65%),radial-gradient(500px_260px_at_100%_80%,rgba(14,165,233,0.08),transparent_65%)]" />
+        <section className="border-y bg-muted/30 py-18 sm:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
+              <div data-aos="fade-right" className="space-y-5">
+                <span className="section-kicker">
+                  <HeartPulse className="h-3.5 w-3.5" />
+                  Why Donate Blood
+                </span>
+                <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+                  A small act of kindness, a lifetime of impact
+                </h2>
+                <p className="max-w-xl text-base leading-relaxed text-muted-foreground">
+                  Blood cannot be manufactured. It comes only from generous people. Your donation can be the reason a mother, a child, or an accident victim gets a second chance.
+                </p>
+                <div className="rounded-3xl border border-primary/15 bg-primary/5 p-5">
+                  <p className="text-sm font-semibold text-foreground">Did you know?</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    Regular donors help keep a ready supply for emergencies. When you join RoktoSetu, you become part of a trusted local network that can respond when every minute matters.
+                  </p>
+                </div>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
+                {DONATION_FACTS.map((fact, index) => {
+                  const Icon = fact.icon;
+                  return (
+                    <div key={fact.title} data-aos="fade-up" data-aos-delay={String(index * 80)}>
+                      <Card className="rounded-3xl border-border/70 bg-card/85 shadow-sm backdrop-blur">
+                        <CardContent className="flex items-start gap-4 p-5 sm:p-6">
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/10">
+                            <Icon className="h-5 w-5" />
+                          </div>
+                          <div>
+                            <p className="text-base font-semibold text-foreground">{fact.title}</p>
+                            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{fact.text}</p>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="relative overflow-hidden border-t bg-muted/20 py-18 sm:py-24">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(500px_260px_at_0%_20%,color-mix(in_oklab,var(--primary)_10%,transparent),transparent_65%),radial-gradient(500px_260px_at_100%_80%,rgba(56,189,248,0.08),transparent_65%)]" />
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid items-start gap-10 lg:grid-cols-5">
               <div data-aos="fade-right" className="space-y-6 lg:col-span-2">
@@ -257,7 +309,7 @@ export default function HomePage() {
                     Questions about donations, urgent requests, or volunteering? Send a message and we&apos;ll get back to you.
                   </p>
                 </div>
-                <Card className="overflow-hidden rounded-3xl border-primary/15 bg-white/80 shadow-sm backdrop-blur">
+                <Card className="overflow-hidden rounded-3xl border-primary/15 bg-card/85 shadow-sm backdrop-blur">
                   <CardContent className="flex items-center gap-4 p-6">
                     <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-[0_10px_25px_rgba(225,29,72,0.25)]">
                       <PhoneCall className="h-6 w-6" />
@@ -275,7 +327,7 @@ export default function HomePage() {
                 </Card>
               </div>
 
-              <Card data-aos="fade-left" className="rounded-3xl border-border/70 bg-white/85 shadow-[0_16px_45px_rgba(15,23,42,0.08)] backdrop-blur lg:col-span-3">
+              <Card data-aos="fade-left" className="rounded-3xl border-border/70 bg-card/85 shadow-[0_16px_45px_rgba(15,23,42,0.08)] backdrop-blur lg:col-span-3">
                 <CardHeader className="space-y-2 p-6 sm:p-7">
                   <CardTitle className="text-2xl font-bold tracking-tight">Send us a message</CardTitle>
                   <CardDescription className="text-sm leading-relaxed">
@@ -292,7 +344,7 @@ export default function HomePage() {
                           placeholder="Enter your name"
                           value={contactName}
                           onChange={(e) => setContactName(e.target.value)}
-                          className="h-11 rounded-xl bg-white"
+                          className="h-11 rounded-xl bg-background/70"
                           required
                         />
                       </div>
@@ -304,7 +356,7 @@ export default function HomePage() {
                           placeholder="you@example.com"
                           value={contactEmail}
                           onChange={(e) => setContactEmail(e.target.value)}
-                          className="h-11 rounded-xl bg-white"
+                          className="h-11 rounded-xl bg-background/70"
                           required
                         />
                       </div>
@@ -317,7 +369,7 @@ export default function HomePage() {
                         placeholder="How can we help you?"
                         value={contactMessage}
                         onChange={(e) => setContactMessage(e.target.value)}
-                        className="rounded-xl bg-white"
+                        className="rounded-xl bg-background/70"
                         required
                       />
                     </div>
